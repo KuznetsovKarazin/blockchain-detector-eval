@@ -180,3 +180,46 @@ lets the paper claim; numbers of round 1 are not changed by it.
   blocks, about one hour) is compared with the fixed thresholds and the
   retrospective per-day top-k. Reported: alarms per day and their spread
   over days. All of this is detection after execution.
+
+## Round 3 (fixed 2026-12-20, before any count of its runs)
+
+Context: a journal decision asked for a stronger contribution. Round 3 adds two
+analyses with the frozen seed-0 models of t2025 and the thresholds of X7
+(script `scripts/tv12_attack_days.py`, run `results/kan/tv12_20261220`). No
+model, feature, threshold rule or setting is changed.
+
+* **X8a, paired detection on attack days.** Each of the 13 test attacks of
+  t2025 (2025-26) is placed in its fully processed day (all successful
+  transactions; the labelled attack transaction is kept, every other listed
+  incident transaction is excluded as in K4); the two previous days are
+  processed in full as history. For logistic regression, RF and LightGBM at
+  budgets 1 and 10, an attack is detected by a rule if its score reaches the
+  rule's threshold at its block: fixed_incident (sampled 2024 incident days),
+  fixed_quiet_full (8 fully processed 2024 quiet days) and sequential_24h
+  (b-th highest score over the previous 7,200 blocks, updated every 300
+  blocks from the first block of the attack day). Reported per model and
+  budget: attacks detected by both rules, only the fixed, only the
+  sequential, neither; whether the history window of the attack's chunk lies
+  inside the processed blocks; and the other alarms of each rule on the
+  attack day. Check: the attack score of the full day must equal the score of
+  the same transaction in the K4 run. 13 attacks: descriptive, no tests.
+* **X8b, frozen workload on new windows.** Calendar grid of 7-day UTC windows
+  starting 2025-01-06 every 14 days up to 2026-09-30 (39 candidates), each with
+  two preceding history days. A candidate is excluded if any of its nine days
+  is a day of the original X7 tables, or if a DeFiHackLabs mainnet incident is
+  listed within +-3 days of an evaluation day, or if any of the nine days is
+  missing from the AWS listing (3 tables). This gives 14 windows
+  (`window_inventory.csv`, filled before any count); all are used, without
+  replacement or early stopping. Compared on the same fully processed days:
+  fixed_quiet_full and sequential_24h, budget 10 primary and 1 secondary.
+  Reported per model and window: days above b and above 2b, the paired
+  transitions (both / fixed only / sequential only / neither above b), mean
+  absolute deviation from b, total excess and shortfall, with the spread over
+  windows. Models are not pooled as independent observations. These days have
+  no known incident; the comparison says nothing about recall or false-positive
+  rate.
+* Check before both: one quiet test day of X7 (2025-02-01) must reproduce its
+  X7 alarm counts exactly for fixed_incident and fixed_quiet_full.
+* Wording: protocol file entries are dated; the paper describes the actual
+  order (round 1 before its runs, round 2 after the first review, round 3
+  after a journal decision) and does not call the whole study pre-registered.
