@@ -23,6 +23,7 @@ finished days are skipped on a re-run.
 from __future__ import annotations
 
 import argparse
+import gc
 import importlib.util
 import json
 import sys
@@ -136,6 +137,8 @@ def concat(Z):
     o = np.argsort(blocks, kind="stable")
     out = {"block": blocks[o]}
     for k in ("flash", "hash", *MODELS):
+        if k not in Z[0]:
+            continue
         out[k] = np.concatenate([z[k] for z in Z])[o]
     out["day"] = np.concatenate([np.full(len(z["block"]), i) for i, z in enumerate(Z)])[o]
     return out
@@ -222,8 +225,10 @@ def cmd_windows(S, run):
     for w in inv[inv.availability == "available"].itertuples():
         ev = [str(d.date()) for d in pd.date_range(w.evaluation_start_utc, w.evaluation_end_utc)]
         hist = [str(d.date()) for d in pd.date_range(w.history_start_utc, w.history_end_utc)]
-        Z = [S.scores(x) for x in hist + ev]
+        # Hashes are not needed for window counts; dropping them keeps nine days in memory.
+        Z = [{k: v for k, v in S.scores(x).items() if k != "hash"} for x in hist + ev]
         c = concat(Z)
+        del Z
         nh = len(hist)
         start = int(c["block"][c["day"] == nh].min())
         for name in MODELS:
@@ -240,6 +245,8 @@ def cmd_windows(S, run):
                                  "history_verified": bool(hok[m].all())})
         print("window", w.window_id, flush=True)
         atomic_to_csv(pd.DataFrame(rows), run / "day_counts.csv", index=False)
+        del c
+        gc.collect()
 
 
 def main():

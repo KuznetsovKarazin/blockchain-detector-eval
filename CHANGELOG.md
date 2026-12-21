@@ -4,6 +4,18 @@ Each release is tagged on GitHub. Superseded runs are listed in
 `results/README.md`; the large superseded K4 runs are removed from the working
 tree and remain in the release that produced them (0.5.0, 0.5.1).
 
+## Unreleased (round 3 of the temporal validity study, 2026-12-21)
+
+Round 3 of `docs/PROTOCOLS_TV.md` (fixed 2026-12-20 before any count). No earlier run is changed.
+
+* `scripts/tv12_attack_days.py`: X8a detection of the 13 t2025 attacks on fully processed days
+  (fixed vs sequential thresholds) and X8b alarm counts on 14 new incident-free 7-day windows;
+  reproduction check against X7 (2025-02-01).
+* `scripts/tv12_window_summary.py`: per-window and pooled workload summary (MAE, days above b
+  and 2b, excess, shortfall, paired transitions).
+* `scripts/tv12_prefetch.py`: extraction of the full days ahead of scoring.
+* Results in `results/kan/tv12_20261220/`, findings in `docs/FINDINGS_TEMPORAL_VALIDITY.md`.
+
 ## 0.8.0 (2026-11-16)
 
 Temporal validity study (paper "What Survives the Next Period?", submitted to the
