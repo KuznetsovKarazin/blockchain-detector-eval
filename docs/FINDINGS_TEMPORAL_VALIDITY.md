@@ -350,6 +350,53 @@ of 4,889 positive addresses already have a labelled illicit tx at the scored ste
 backlog fixed -> seq 556 -> 64, 157 -> 54, 578 -> 79; weeks with backlog 8 -> 12, 5 -> 13,
 13 -> 14. Without the two LightGBM burst weeks (w20260202, w20260817): b10 MAE 7.12 -> 4.61.
 
+## Round 5 (exploratory, written 2026-12-21 after all data were seen; run `results/kan/tv14_20261221`)
+
+Protocol: `docs/PROTOCOLS_TV.md`, round 5 and the X9b correction note (8b1fb9c). No hypotheses.
+A second external review recomputed these numbers from the released aggregates; all agree.
+
+**X10a, transfer of matched pairs.** X9a reproduced (18/10/2; median gap 11.0 %; 13 of 30
+within 10 %; in 14 of 18 wins the sequential rule also has more other alarms on attack days;
+tolerance 5 / 10 / 20 %: 2 / 13 / 23 pairs, 1/1/0, 7/5/1, 14/8/1). Pairs formed on 2025
+(56 days): median gap 10.8 % (15 within 10 %) -> 49.4 % on 2026 (42 days), 0 within 10 %;
+sequential load lower in 29 of 30; on the 5 attack days of 2026: 4/20/6, all gains from
+2026-07-01. Expanding history: median 33.1 %, 4 within 10 %, 4/23/3. Full grid (300 pairs):
+10 %: 15 in 2025, 14 in 2026, 0 in both; min worst-year gap LightGBM 48.8 %, RF 37.2 %,
+logreg 13.1 %; leave one window out: 0-3 pairs (0 in 9 of 14).
+
+**X10b, budget chosen for a capacity of ten.** Chosen on 2025: LightGBM fixed b10 / seq b7
+(2025 means 7.07 / 7.02) -> 2026 mean 35.8 / 9.0, days > 10 25 / 15, excess 1,144 / 98,
+attacks 3 / 3 of 5, other alarms 228 / 54. RF b20 / b7: 19.0 / 9.0, attacks 3 / 2. logreg
+b1 / b3: 10.2 / 7.4, attacks 3 / 2 (both miss 2026-03-15). Expanding: fixed 2026 mean 25.0
+(LightGBM), 14.4 (RF), 10.2 (logreg, infeasible on 5 of 11 decisions).
+
+**X10c, review capacity (b = 10).** c* = max over final segments of the mean arrival. Weeks
+with backlog at c = 10: 8 -> 12, 5 -> 13, 13 -> 14; max end-of-week backlog 556 -> 64, 157 -> 54,
+578 -> 79 (RF max within week 178 fixed); capacity for 13 of 14 weeks 90 -> 25, 25 -> 26,
+79 -> 46, for 14 of 14 109 -> 27, 33 -> 34, 359 -> 46. LightGBM capacity clearing all 2025
+weeks (19 / 17) clears 2 / 4 of 6 weeks of 2026. Leave one window out keeps the direction of
+MAE, total alarms and days > b for every model.
+
+**X10d, analytic sampling risk (X7 test days).** P(wrong pass) = P(X <= floor((b-L) n/N)).
+Threshold I, b10, n = 3,000: mean over overloaded days 0.28 / 0.15 / 0.30 (LightGBM / RF /
+logreg; X9b simulation agrees); F: 8 / 1 / 9 days over, 0.12 / 0.00 / 0.09. 2025-04-20
+LightGBM I: L = 0, K = 16, N = 990,126; n = 100,000 still 0.51. Stop at the (b+1)-th alarm
+in random order: 11 / 10 / 4 % of the rows of the 14 days under I, 35 / 94 / 29 % under F.
+One-look certification with zero hits at alpha 0.05 (L = 0, b = 10): 23.8 % of the background.
+
+**X10e, attack days (b = 10).** LightGBM: 91 of 136 avoided other alarms on 2026-03-02;
+without it 24.9 % instead of 48.9 %; 2025 alone 50 -> 70. logreg: lower on 10 of 13 days,
+leave-one-out 34.8-44.9 %. Never detected at b in {1, 10} by F or S: 4 dates; over the
+whole grid: 2025-02-11, 2026-04-20.
+
+**Other checks for the manuscript.** Elliptic AF+NB uses 165 features (time step
+excluded). Cut-off 35, steps 40-42 vs 43-44: LightGBM AP 0.887 -> 0.064 (AF+NB),
+0.862 -> 0.062 (local), 0.386 -> 0.042 (tx); EM 9.25 -> 0.18 %, 9.66 -> 0.12 %, 7.76 -> 11.77 %;
+true share 10.20 -> 1.63 %. A3/A3b: no set-up < no mechanism in 5/5 seeds for both models;
+no preparation < no mechanism in 5/5 LightGBM, 2/5 RF. GNN post-43 AP: tuned GAT 0.054,
+SAGE 0.036, LightGBM AF+NB 0.042. None of the eight 2024 calibration days passes the broad
+incident list at +-3 days.
+
 ## Limits
 
 * K4 has 40 attacks and 5–13 per test split; all K4 numbers are descriptive.

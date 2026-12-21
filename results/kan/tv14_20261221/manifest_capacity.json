@@ -1,0 +1,31 @@
+{
+  "script": "tv14_round5.py",
+  "created_utc": "2026-12-21T12:29:03Z",
+  "git_commit": "8b1fb9c559ddd5e31289a30121268db5bc247404",
+  "git_dirty": true,
+  "dirty_files": [
+    "scripts/tv14_round5.py"
+  ],
+  "diff_sha256": "4510aa15b55fe6a6720f3b58c51f9f734cfa3593f79d29dcb6a2fe95273f5731",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.14.1",
+    "lightgbm": "4.7.0",
+    "xgboost": null,
+    "pyarrow": "26.0.0",
+    "optuna": "5.0.0",
+    "slither-analyzer": "0.11.6"
+  },
+  "config": {
+    "cmd": "capacity",
+    "run": "results/kan/tv14_20261221"
+  },
+  "data": {},
+  "data_sets": {}
+}

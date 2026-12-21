@@ -287,3 +287,55 @@ with a feature option. Nothing of rounds 1-3 is changed or re-selected.
   taken at block 575,059, after the test period. A second variant `tx` (the 20
   transaction-scoped features after the time step) is added to the `local`
   variant; both are reported. The `local` run had started before this change.
+
+### Correction note on X9b (2026-12-21, after round 4)
+
+The X9b bullet above names the second threshold "fixed_quiet_full (sampled
+2024)". The script used `fixed_quiet`, the threshold fitted on the *sampled*
+2024 quiet days, which is what "sampled 2024" describes; `fixed_quiet_full` is
+the threshold fitted on the fully processed days. The round-4 text is left as
+written. Round 5 adds the fully processed threshold (X10d).
+
+## Round 5 (written 2026-12-21; exploratory, all data already seen)
+
+Context: a second external review of the round-4 manuscript, with its own
+recomputation from the released aggregates, showed that the X9a pairing depends on
+the calendar used to form it. Every analysis in this round is defined after the
+results of rounds 1-4 were seen. It is reported as exploratory, with no hypothesis
+attached, and 2026 is not treated as an independent hold-out. Frozen seed-0
+models, existing score caches; script `scripts/tv14_round5.py`, run
+`results/kan/tv14_20261221`. Nothing of rounds 1-4 is changed.
+
+* **X10a, transfer of matched pairs (K4).** X9a curves split by calendar year
+  of the X8b windows (2025: 8 windows / 56 days; 2026: 6 / 42). Gap
+  g = |A_S - A_F| / A_F on summed alarms. (i) pairs formed on 2025 (rule of X9a,
+  ties to the smaller b) and evaluated on 2026; (ii) pairs re-formed before each
+  2026 window from all windows that end at least 3 days before it (expanding
+  history); (iii) all 10 x 10 budget pairs per model: count meeting tolerance
+  5 / 10 / 20 % in 2025, in 2026 and in both; min over pairs of max(g2025, g2026);
+  the same with one window left out at a time. Attack outcomes for (i) and (ii)
+  on the 5 attack days of 2026 (only their own history).
+* **X10b, budget chosen for a capacity of ten (K4).** For each model and rule,
+  the largest b on the grid whose mean load is <= 10 per day (a) on the 2025
+  windows, (b) on the windows completed before each 2026 decision; b = 1 with a
+  flag if none qualifies. Reported on the 2026 windows: mean load, days > 10, alarms
+  above 10, largest day, and on the 5 attack days of 2026: detected attacks and other
+  alarms.
+* **X10c, review capacity (K4, b = 10).** Per window, daily capacity c, queue
+  Q_t = max(0, Q_{t-1} + A_t - c) from an empty queue. Least constant integer
+  capacity clearing the window c* = max_s ceil(sum_{t>=s} A_t / (T - s + 1));
+  capacity clearing 13 and 14 of 14 windows; weeks with a backlog, end-of-window
+  and largest daily backlog, task-days at c = 10; the 2025 c* reused in 2026.
+  Leave-one-window-out ranges of the X8b direction (MAE, total alarms, days > b).
+* **X10d, analytic sampling risk (K4, X7 test days).** For each day, model,
+  b in {1, 10} and threshold I (fixed_incident), Q (fixed_quiet, sampled 2024)
+  and F (fixed_quiet_full): L = alarms in the complete flash-loan stratum,
+  N = other transactions, K = their alarms. For a simple random sample of n
+  from N, P(wrong pass) = P(X <= floor((b - L) n / N)), X ~ Hypergeom(N, K, n),
+  for days with L + K > b (0 if L > b). n in {3,000; 30,000; 100,000}. The
+  share of the background that a one-look test needs to certify a day within
+  budget at alpha = 0.05 with zero hits, and the expected share of rows scored
+  by a stop-at-(b+1)-th-alarm audit in random order. Check against X9b (n = 3,000).
+* **X10e, attack-day sensitivity (K4, b = 10).** X8a other alarms with one attack
+  day left out at a time, by year, and dates of targets missed by all rules on
+  the X9a grid.
