@@ -373,3 +373,24 @@ thresholds of rounds 3-5; nothing is refitted or re-selected.
   (+-3 days) with an incident list updated to 2026-12-21.
 Detection and false-positive rates are not estimated: there are no labelled attacks in this
 round.
+
+### Note on round 6 (written 2026-12-21, after round 6 was run)
+
+Chronology, stated separately: the calendar of round 6 (continuation of the X8b grid) was
+chosen before a pilot scoring of 2026-09-28 made outside this repository; the fixed-threshold
+counts of that day were known when the round-6 protocol above was recorded; the protocol was
+committed (2c42a8c) before any day of round 6 was scored in this repository; the analysis
+then ran as written (b1b9822). All six weeks had ended before the protocol was recorded, and
+the daily transaction volumes and the incident calendar were public by then. "Frozen models"
+in round 6 means the same specification, not stored model objects: as in rounds 3-5,
+`tv12_attack_days.Setup` refits the seed-0 models deterministically on the historical K4
+training years and recomputes the fixed thresholds from the eight 2024 reference days; no
+observation of the later windows is used to fit a model, choose a budget or set a threshold.
+The protocol text above is left unchanged.
+
+Post hoc analyses (not in the round-6 plan; `scripts/tv16_round6_posthoc.py`, run
+`results/kan/tv16_20261221`): the later windows without the pilot week; the pilot week
+without the pilot day; overloaded days on the X8b and later calendars and their sum; per-window
+extremes of the fixed threshold on all 20 windows; the capacity that cleared the 2025 windows
+for the X10b choices, carried over to the later weeks; sequential alarms that lie exactly at
+their threshold and the overloaded days under a strict comparison.

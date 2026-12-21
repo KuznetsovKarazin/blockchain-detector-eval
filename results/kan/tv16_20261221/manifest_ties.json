@@ -1,0 +1,31 @@
+{
+  "script": "tv16_round6_posthoc.py",
+  "created_utc": "2026-12-21T21:48:57Z",
+  "git_commit": "b1b982206c227fbf461c56af3168bece54a79b7b",
+  "git_dirty": true,
+  "dirty_files": [
+    "scripts/tv16_round6_posthoc.py"
+  ],
+  "diff_sha256": "cbf8a480110da3d1a86788e3ddaf48d80e9faa6cd4ba65c70ac3c3b4f13a55af",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.14.1",
+    "lightgbm": "4.7.0",
+    "xgboost": null,
+    "pyarrow": "26.0.0",
+    "optuna": "5.0.0",
+    "slither-analyzer": "0.11.6"
+  },
+  "config": {
+    "cmd": "ties",
+    "run": "results/kan/tv16_20261221"
+  },
+  "data": {},
+  "data_sets": {}
+}

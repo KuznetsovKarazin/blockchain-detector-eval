@@ -10,6 +10,8 @@ Round 6 (prospective, `docs/PROTOCOLS_TV.md`, fixed before scoring): `scripts/tv
 (score six new weeks Sep-Dec 2026 into the full-day cache, X11a fixed vs sequential and queue,
 X11b transfer of the 2025 pairs and capacity choices, X11c traffic, incident-list sensitivity);
 results in `results/kan/tv15_20261221/`.
+Round 6 post hoc checks: `scripts/tv16_round6_posthoc.py`, results in `results/kan/tv16_20261221/`;
+dated note on the round-6 chronology and model refit in `docs/PROTOCOLS_TV.md`.
 
 Round 5 (exploratory, `docs/PROTOCOLS_TV.md`): `scripts/tv14_round5.py` (X10a pair transfer,
 X10b capacity-chosen budgets, X10c review capacity, X10d analytic sampling risk, X10e
