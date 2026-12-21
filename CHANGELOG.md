@@ -4,7 +4,13 @@ Each release is tagged on GitHub. Superseded runs are listed in
 `results/README.md`; the large superseded K4 runs are removed from the working
 tree and remain in the release that produced them (0.5.0, 0.5.1).
 
-## Unreleased (rounds 3-4 of the temporal validity study, 2026-12-21)
+## Unreleased (rounds 3-5 of the temporal validity study, 2026-12-21)
+
+Round 5 (exploratory, `docs/PROTOCOLS_TV.md`): `scripts/tv14_round5.py` (X10a pair transfer,
+X10b capacity-chosen budgets, X10c review capacity, X10d analytic sampling risk, X10e
+attack-day sensitivity) and `scripts/tv14_figure.py`; results in `results/kan/tv14_20261221/`.
+Correction note on the X9b threshold name.
+
 
 Round 4 (`docs/PROTOCOLS_TV.md`, fixed before its runs): `scripts/tv13_round4.py` (X9a matched-load
 curves, X9b resampling, X9c block ledger, X9d broader incident list, X9f incident mapping,
