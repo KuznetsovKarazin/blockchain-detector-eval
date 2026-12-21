@@ -42,7 +42,6 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from bal.data import defi as D                                    # noqa: E402
 from bal.features.defi_features import day_features               # noqa: E402
-from bal.models.kan import kan_param_count                        # noqa: E402
 from bal.utils.repro import atomic_to_csv, dump_json, set_seed, write_manifest   # noqa: E402
 
 
@@ -260,6 +259,7 @@ def main():
     tr_end, va_year, te_years = TV4.SPLITS["t2025"]
     tr = (year <= tr_end) & ~q
     va_i, va_q = (year == va_year) & ~q, (year == va_year) & q
+    from bal.models.kan import kan_param_count
     h = max(1, round((kan_param_count([X.shape[1], 8, 1], 5) - 1) / (X.shape[1] + 2)))
     models, s_samp = {}, {}
     for name in MODELS:

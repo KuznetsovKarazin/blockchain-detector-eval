@@ -1,24 +1,31 @@
 """
-TV round 6 (docs/PROTOCOLS_TV.md, written 2026-12-21 before any score of its days).
+TV round 6 (docs/PROTOCOLS_TV.md). The calendar preceded the pilot. Fixed counts
+for 28 Sep were available when the plan was recorded, before the remaining runs.
 
 Six new seven-day windows (Sep-Dec 2026) on the continued X8b grid, frozen seed-0 models
 and thresholds of rounds 3-5.
 
     extract   score the 54 dates into data/derived/k4_full/scores/ (as in tv12; skipped if present)
-              --part i/n splits the dates between processes
-    analyze   X11a-X11c from the score caches
+              --part i/n splits the dates between processes. Run ALL n parts before analyze.
+    analyze   X11a-X11b from 54 score caches and either 8 calibration caches or --thresholds
     traffic   X11c only (needs the X8b n_scored counts)
     incidents sensitivity: windows passing the X8b filter (+-3 days) with the repository list
               and with an updated DeFiHackLabs checkout (--dhl, default /tmp/dhl_new)
 
-    python scripts/tv15_new_windows.py extract --part 0/2
-    python scripts/tv15_new_windows.py analyze --run results/kan/tv15_20261221
+    python scripts/tv15_new_windows.py extract
+    python scripts/tv15_new_windows.py analyze --run /tmp/tv15
+    python scripts/tv15_new_windows.py traffic --run /tmp/tv15
+
+The extract step also prepares the eight 2024 calibration caches via TV12.
+For an offline replay, omit extract and pass --scores DIR to analyze. Reuse
+an earlier run's thresholds.json with --thresholds if only the 54 dates are available.
 """
 
 from __future__ import annotations
 
 import argparse
 import gc
+import json
 import math
 import sys
 from pathlib import Path
@@ -32,11 +39,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import tv12_attack_days as T12
 import tv13_round4 as T13
 
-from bal.utils.repro import atomic_to_csv, write_manifest
+from bal.utils.repro import atomic_to_csv, atomic_write_text, sha256_file, write_manifest
 
 K4 = T12.K4
 K4_D = T13.D
 MODELS, GRID = T12.MODELS, T13.GRID
+SCORES = T12.FULL / "scores"
 FIRST_START = pd.Timestamp("2026-09-28")
 N_WINDOWS = 6
 R4 = Path("results/kan/tv13_20261221")
@@ -56,9 +64,19 @@ def calendar():
     return pd.DataFrame(rows)
 
 
+def part_dates(part):
+    dates = sorted(calendar().date.unique())
+    try:
+        i, n = map(int, part.split("/"))
+        if not 0 <= i < n <= len(dates):
+            raise ValueError
+    except ValueError:
+        raise ValueError(f"--part must be i/n with 0 <= i < n <= {len(dates)}") from None
+    return dates[i::n]
+
+
 def cmd_extract(part):
-    i, n = (int(x) for x in part.split("/"))
-    dates = sorted(calendar().date.unique())[i::n]
+    dates = part_dates(part)
     S_ = T12.Setup()
     for d in dates:
         z = S_.scores(d)
@@ -67,15 +85,65 @@ def cmd_extract(part):
         gc.collect()
 
 
-def thresholds():
-    S_ = T12.Setup()
+def load_scores(date, scores=SCORES):
+    """Read only arrays used in the audit. Some TV12 caches also contain hashes."""
+    path = scores / f"{date}.npz"
+    receipt = path.with_suffix(".json")
+    if receipt.is_file():
+        meta = json.loads(receipt.read_text())
+        if meta["date"] != date or meta["npz_sha256"] != sha256_file(path):
+            raise ValueError(f"{path}: score receipt mismatch")
+    with np.load(path, allow_pickle=False) as z:
+        a = {k: z[k] for k in ("block", "flash", *MODELS)}
+    block = a["block"]
+    if (block.ndim != 1 or not block.size or block.dtype.kind not in "iu" or
+            any(v.shape != block.shape for v in a.values()) or
+            a["flash"].dtype.kind not in "biu" or not 0 <= a["flash"].min() <= a["flash"].max() <= 1 or
+            any(a[m].dtype.kind != "f" or not 0 <= a[m].min() <= a[m].max() <= 1 for m in MODELS)):
+        raise ValueError(f"{path}: invalid or incomplete score vectors")
+    return a
+
+
+def calibration_dates():
+    quiet = json.loads((T12.TV11_RUN / "dates.json").read_text())["quiet_days"]
+    q24 = [d for d in quiet if d.startswith("2024-")]
+    if len(set(q24)) != 8 or len(q24) != 8:
+        raise ValueError("Expected eight distinct 2024 reference days")
+    return q24
+
+
+def calibration_thresholds(days):
+    """Original TV4 cutoff on unit-weight rows. Only the highest 8*50+1 scores
+    can influence it. The extra row makes the first inadmissible tie group visible."""
+    n = len(days)
+    k = n * max(GRID) + 1
     thr = {}
-    for name in MODELS:
-        full24 = np.concatenate([S_.scores(d)[name] for d in S_.q24])
+    for m in MODELS:
+        v = np.concatenate([day[m] for day in days])
+        if len(v) > k:
+            v.partition(-k)
+            v = v[-k:]
         for b in GRID:
-            thr[name, b] = K4.budget_threshold(full24, np.ones(len(full24)), len(S_.q24), b)[0]
+            thr[m, b] = K4.budget_threshold(v, np.ones(len(v)), n, b)[0]
+    return thr
+
+
+def thresholds(scores=SCORES, threshold_file=None):
+    if threshold_file is None:
+        thr = calibration_thresholds([load_scores(d, scores) for d in calibration_dates()])
+    else:
+        raw = json.loads(threshold_file.read_text())
+        thr = {(m, b): float(raw[m][str(b)]) for m in MODELS for b in GRID}
+    old = pd.read_csv(T12.TV11_RUN / "full_days.csv", float_precision="round_trip")
+    old = old[(old.part == "quiet_test") & (old.strategy == F)]
+    for m in MODELS:
+        v = np.array([thr[m, b] for b in GRID])
+        if not np.isfinite(v).all() or (np.diff(v) > 0).any():
+            raise ValueError(f"{m}: expected finite, nonincreasing thresholds")
         for b in T12.BUDGETS:
-            assert thr[name, b] == S_.thr[name, b, F]
+            expected = old[(old.model == m) & (old.budget == b)].threshold.unique()
+            if len(expected) != 1 or thr[m, b] != expected[0]:
+                raise ValueError(f"{m} at {b}: fixed threshold differs from TV11")
     return thr
 
 
@@ -92,17 +160,24 @@ def queue(x, c):
     return np.array(out)
 
 
-def cmd_analyze(run):
+def cmd_analyze(run, scores=SCORES, threshold_file=None):
     cal = calendar()
+    dates = cal.date.tolist() + (calibration_dates() if threshold_file is None else [])
+    caches = [scores / f"{d}.npz" for d in dates]
+    missing = [p.stem for p in caches if not p.is_file()]
+    if missing:
+        raise FileNotFoundError(f"Missing score caches in {scores}: {missing}")
+    thr = thresholds(scores, threshold_file)
+    saved = run / "thresholds.json"
+    if threshold_file is None or saved.resolve() != threshold_file.resolve():
+        raw = {m: {str(b): float(thr[m, b]) for b in GRID} for m in sorted(MODELS)}
+        atomic_write_text(saved, json.dumps(raw, indent=2) + "\n")
     atomic_to_csv(cal, run / "calendar.csv", index=False)
-    missing = [d for d in cal.date if not (T12.FULL / "scores" / f"{d}.npz").exists()]
-    assert not missing, f"missing days: {missing}"
-    thr = thresholds()
     rows, days = [], []
     for wid, g in cal.groupby("window_id"):
         hist = g[g.role == "history"].date.tolist()
         ev = g[g.role == "evaluation"].date.tolist()
-        Z = [{k: v for k, v in T13.load_scores(x).items() if k != "hash"} for x in hist + ev]
+        Z = [load_scores(x, scores) for x in hist + ev]
         for d, z in zip(hist + ev, Z):
             days.append({"window_id": wid, "date": d, "n_scored": len(z["block"]), "n_flash": int(z["flash"].sum())})
         c = T12.concat(Z)
@@ -113,7 +188,8 @@ def cmd_analyze(run):
             al, ok = T13.seq_multi(c["block"], c[name], start)
             for i, d in enumerate(ev, start=nh):
                 m = c["day"] == i
-                assert ok[m].all()
+                if not ok[m].all():
+                    raise ValueError(f"{d}: insufficient history for the sequential rule")
                 for b in GRID:
                     rows.append({"window_id": wid, "date": d, "model": name, "budget": b, "policy": F,
                                  "alarms": int((c[name][m] >= thr[name, b]).sum())})
@@ -126,6 +202,8 @@ def cmd_analyze(run):
     atomic_to_csv(W, run / "curves_windows.csv", index=False)
     atomic_to_csv(pd.DataFrame(days), run / "days.csv", index=False)
     summarize(run, W)
+    return [*caches, R5 / "transfer_pairs.csv", T12.TV11_RUN / "full_days.csv",
+            threshold_file if threshold_file is not None else T12.TV11_RUN / "dates.json"]
 
 
 def summarize(run, W):
@@ -242,19 +320,32 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["extract", "analyze", "traffic", "incidents"])
     ap.add_argument("--run", default="results/kan/tv15_20261221")
-    ap.add_argument("--part", default="0/1")
+    ap.add_argument("--part", default="0/1", help="extract only: execute all parts, e.g. 0/2 and 1/2")
+    ap.add_argument("--scores", type=Path, help="analyze only: directory of daily .npz files")
+    ap.add_argument("--thresholds", type=Path, help="analyze only: saved fixed thresholds instead of 2024 caches")
     ap.add_argument("--dhl", default="/tmp/dhl_new")
     a = ap.parse_args()
+    if a.cmd != "analyze" and (a.scores is not None or a.thresholds is not None):
+        ap.error("--scores and --thresholds require analyze")
+    if a.cmd != "extract" and a.part != "0/1":
+        ap.error("--part requires extract")
     run = Path(a.run)
     if a.cmd == "extract":
         cmd_extract(a.part)
         return
     run.mkdir(parents=True, exist_ok=True)
+    files = []
     if a.cmd == "incidents":
         cmd_incidents(run, a.dhl)
+    elif a.cmd == "analyze":
+        a.scores = a.scores or SCORES
+        files = cmd_analyze(run, a.scores, a.thresholds)
     else:
-        {"analyze": cmd_analyze, "traffic": cmd_traffic}[a.cmd](run)
-    write_manifest(run, script=Path(__file__).name, config=vars(a), name=f"manifest_{a.cmd}.json")
+        cmd_traffic(run)
+        files = [run / "days.csv", run / "curves_windows.csv", R4 / "curves_windows.csv",
+                 Path("results/kan/tv12_20261220/day_counts.csv")]
+    write_manifest(run, script=Path(__file__).name, config=vars(a), data_files=files,
+                   name=f"manifest_{a.cmd}.json")
 
 
 if __name__ == "__main__":

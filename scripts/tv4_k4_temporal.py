@@ -52,7 +52,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from bal.features.defi_features import FEATURES, day_features     # noqa: E402
-from bal.models.kan import kan_param_count                        # noqa: E402
 from bal.utils.repro import atomic_to_csv, dump_json, set_seed, write_manifest   # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("k4", ROOT / "scripts" / "k4_defi_kan.py")
@@ -166,6 +165,7 @@ def main():
     y = df.y.to_numpy()
     year = df.day.str[:4].to_numpy()
     d = X.shape[1]
+    from bal.models.kan import kan_param_count
     h = max(1, round((kan_param_count([d, 8, 1], 5) - 1) / (d + 2)))
     info = {"rows": int(len(df)), "incident_days": int(df.day[~df.quiet].nunique()),
             "quiet_days": sorted(df.day[df.quiet].unique().tolist()), "attacks": int(y.sum()), "mlp_hidden": h}
