@@ -278,3 +278,12 @@ with a feature option. Nothing of rounds 1-3 is changed or re-selected.
   per day, one task per alarm) and the X8b summary without the two windows with
   the largest fixed-rule excess for LightGBM. Both were chosen after the results
   were seen and are reported as sensitivity only.
+
+### Change in round 4 (2026-12-21, before the X9e run of this variant)
+
+* X9e: Šafář et al. (2026, Forensic Sci. Int.: Digital Investigation 57, 302124)
+  report that only the first 21 of the 94 local Elliptic features (time step
+  included) describe the transaction itself; the others are address aggregates
+  taken at block 575,059, after the test period. A second variant `tx` (the 20
+  transaction-scoped features after the time step) is added to the `local`
+  variant; both are reported. The `local` run had started before this change.
