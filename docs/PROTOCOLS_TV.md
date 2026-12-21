@@ -223,3 +223,58 @@ model, feature, threshold rule or setting is changed.
 * Wording: protocol file entries are dated; the paper describes the actual
   order (round 1 before its runs, round 2 after the first review, round 3
   after a journal decision) and does not call the whole study pre-registered.
+
+## Round 4 (fixed 2026-12-21, before any of its runs)
+
+Context: an external pre-submission review of the round-3 manuscript (2026-12-21)
+recomputed the published tables and asked for comparisons at matched load, a
+check of the sample estimator, a completeness ledger, a broader incident list and
+a leakage control on Elliptic. Round 4 uses the frozen seed-0 models and score
+caches of rounds 2-3 (script `scripts/tv13_round4.py`, run
+`results/kan/tv13_20261221`) and, for Elliptic, the existing rolling-origin script
+with a feature option. Nothing of rounds 1-3 is changed or re-selected.
+
+* **X9a, matched-load curves (K4).** Budgets b in {1, 2, 3, 5, 7, 10, 15, 20, 30,
+  50} per day. fixed_quiet_full: threshold from the 8 fully processed 2024 quiet
+  days (as in X7); sequential_24h: as in X8. For every b and rule: attacks
+  detected among the 13 X8a attacks and other alarms on their days, and mean
+  alarms per day on the 98 X8b days. Matched load is defined on the X8b days only
+  (no attack is used to choose it): for each fixed b, the sequential budget whose
+  mean X8b load is closest to the fixed rule's mean X8b load. Reported: paired
+  detections (both / fixed only / sequential only) and other alarms at those
+  pairs, and the full curves. Descriptive, 13 attacks.
+* **X9b, resampling the sample design (K4).** On the 14 X7 quiet test days with
+  full scores: 1,000 draws per day of a two-stratum design (flash-loan stratum
+  complete; 3,000 transactions drawn uniformly without replacement from all other
+  transactions, weight = count / 3,000). This simplifies the K4 design (the
+  attacked-contract stratum is folded into the background). Thresholds
+  fixed_incident and fixed_quiet_full (sampled 2024) at b = 1, 10. Reported per
+  model and budget: relative bias of the mean estimate, share of draws with
+  estimate <= b when the exact count is > b (wrong pass), share of draws above the
+  exact count, 5-95 % range of the 14-day total.
+* **X9c, completeness ledger (K4).** For each fully processed day of X8a and X8b
+  (with history days): scored transactions, first and last block, distinct blocks,
+  block numbers missing inside the range and continuity with the next day. Missing
+  block numbers are checked against the AWS `blocks` table (transaction_count);
+  a day is complete if every missing block has no transaction.
+* **X9d, broader incident list (K4).** All DeFiHackLabs mainnet PoCs with a dated
+  heading (no flash-loan or transaction-link filter). The 14 X8b windows are
+  re-checked against +-3 days; the X8b summary is repeated on the windows that
+  remain. The original list (mainnet, flash loan in the PoC, transaction link)
+  stays the primary definition; the paper names it explicitly.
+* **X9e, Elliptic leakage control.** Rolling origin (X2 cut-offs, all-past
+  window) for LightGBM (5 seeds) and logistic regression with the 93 local
+  features only (no Elliptic aggregates, no computed neighbour features).
+  Reported: period AP per cut-off against the AF+NB run, fixed/rolling/top-k
+  alarm shares, and the seed-0 monitors (PSI on local features, mean score,
+  EM) with their Spearman correlation with step AP.
+* **X9f, data audits.** (i) Mapping of the 40 K4 incident records to their
+  linked and found transactions (records without a found transaction, records
+  with several). (ii) Elliptic++ wallet protocols: unique addresses and repeated
+  (address, step) pairs per test set, and the share of positive test addresses
+  that already have a labelled illicit transaction at their first scored step.
+* **Post hoc (labelled as such in the paper).** A reviewer's queue scenario on
+  the 14 X8b windows (empty queue at the start of each window, capacity b
+  per day, one task per alarm) and the X8b summary without the two windows with
+  the largest fixed-rule excess for LightGBM. Both were chosen after the results
+  were seen and are reported as sensitivity only.
