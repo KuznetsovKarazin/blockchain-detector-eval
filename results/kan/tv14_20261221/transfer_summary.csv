@@ -1,0 +1,7 @@
+case,pairs,median_gap_calibration,median_gap_test,test_within_10pct,calib_within_10pct,both_within_10pct,seq_lower_load_test,win_tie_loss,wins_with_more_other
+x9a_all,30,0.1103621715400481,0.1103621715400481,13.0,13.0,13.0,17.0,18/10/2,14.0
+frozen2025,30,0.10823013415892672,0.49442987254073223,0.0,15.0,0.0,29.0,4/20/6,4.0
+expanding2026,30,,0.3310810810810811,4.0,,,29.0,4/23/3,
+x9a_tol5,2,,,,,,,1/1/0,1.0
+x9a_tol10,13,,,,,,,7/5/1,6.0
+x9a_tol20,23,,,,,,,14/8/1,12.0

@@ -1,0 +1,7 @@
+model,policy,weeks_backlog,max_end_backlog,max_daily_backlog,task_days,cap_13_of_14,cap_14_of_14,cap_all_2025,weeks_2026_cleared_with_cap2025,weeks_2026
+lgbm,fixed_quiet_full,8,556,556,4836,90,109,19,2,6
+lgbm,sequential_24h,12,64,64,659,25,27,17,4,6
+logreg,fixed_quiet_full,13,578,578,6165,79,359,359,6,6
+logreg,sequential_24h,14,79,79,1493,46,46,46,6,6
+rf,fixed_quiet_full,5,157,178,1566,25,33,19,3,6
+rf,sequential_24h,13,54,54,1127,26,34,22,4,6
