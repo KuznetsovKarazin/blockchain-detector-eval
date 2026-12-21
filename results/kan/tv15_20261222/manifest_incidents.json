@@ -1,0 +1,33 @@
+{
+  "script": "tv15_new_windows.py",
+  "created_utc": "2026-12-21T23:13:22Z",
+  "git_commit": "003db38808ddef8135e0bb3458626c1437bc8f98",
+  "git_dirty": false,
+  "dirty_files": [],
+  "diff_sha256": null,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count": 9,
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": null,
+    "lightgbm": "4.7.0",
+    "xgboost": null,
+    "pyarrow": "26.0.0",
+    "optuna": null,
+    "slither-analyzer": null
+  },
+  "config": {
+    "cmd": "incidents",
+    "run": "results/kan/tv15_20261222",
+    "part": "0/1",
+    "scores": null,
+    "thresholds": null,
+    "dhl": "data/raw/DeFiHackLabs_tv15"
+  },
+  "data": {},
+  "data_sets": {}
+}

@@ -216,7 +216,7 @@ the same contracts and a background sample from the AWS public Ethereum data
 
 ### Temporal validity (TV): what survives the next period
 
-Pre-registered study of ranking, alarm thresholds and label-free monitors on
+Multi-round study of ranking, alarm thresholds and label-free monitors on
 the next period (protocol [docs/PROTOCOLS_TV.md](docs/PROTOCOLS_TV.md),
 results [docs/FINDINGS_TEMPORAL_VALIDITY.md](docs/FINDINGS_TEMPORAL_VALIDITY.md)).
 
@@ -239,6 +239,29 @@ results [docs/FINDINGS_TEMPORAL_VALIDITY.md](docs/FINDINGS_TEMPORAL_VALIDITY.md)
   1.6–3.7.
 * Elliptic labels are not redistributed; Ethereum days are rebuilt from the
   AWS public blockchain data.
+
+### Reproduce the full-day audit (v0.9.0)
+
+The [release guide](docs/TV_RELEASE_0.9.0.md) covers TV12–TV17 and separates the
+six later workload weeks from the 13 labelled attack days. The calendar preceded a
+one-day pilot. The X11 analysis plan was recorded after the pilot and before
+processing the remaining dates. TV16 and TV17 report post hoc checks.
+
+From the repository root, using Python 3.12 in a separate environment:
+
+```sh
+python -m pip install -r requirements-tv.txt
+python scripts/verify_tv_release.py
+```
+
+With only the Python standard library, run the 2,520-count check directly:
+
+```sh
+python scripts/tv15_compact_replay.py --run /tmp/tv15-check
+```
+
+The compact data retain enough of the upper score distribution for exact replay
+of the published budgets. Re-extraction from Ethereum requires external inputs.
 
 ## What this project does NOT claim
 
@@ -325,14 +348,16 @@ Earlier review notes are kept in
 
 ## Citation
 
+[Zenodo record for all versions](https://doi.org/10.5281/zenodo.23636151). For an exact replication select the DOI for the release used.
+
 ```bibtex
 @software{blockchain_detector_eval,
   title  = {blockchain-detector-eval: When Can You Trust a Blockchain
             Anomaly Detector, and What Does It Cost to Run?},
   author  = {Kuznetsov, Oleksandr},
   year    = {2026},
-  version = {0.8.0},
-  url     = {https://github.com/KuznetsovKarazin/blockchain-detector-eval}
+  version = {0.9.0},
+  url     = {https://github.com/KuznetsovKarazin/blockchain-detector-eval/releases/tag/v0.9.0}
 }
 ```
 

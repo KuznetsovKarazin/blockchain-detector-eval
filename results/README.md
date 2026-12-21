@@ -1,5 +1,16 @@
 # Runs
 
+## Temporal validity release v0.9.0
+
+See the [replay guide](../docs/TV_RELEASE_0.9.0.md). Use the audited folders
+`kan/tv15_20261222`, `kan/tv16_20261222` and `kan/tv17_20261222`.
+The original December 21 CSVs are retained for exact comparison. Their manifests
+record the original environments and working trees. The December 22 manifests
+record clean runs, including separate TV16 input digests. The directory
+`kan/tv15_replay_20261222` supplies compact numerical evidence for offline use.
+
+## Earlier studies
+
 Current runs, as cited in `docs/FINDINGS_*.md`. Every other run folder is kept
 for the record and is superseded, except the superseded K4 runs (50–100 MB
 each), which are kept only in the release named in the table.

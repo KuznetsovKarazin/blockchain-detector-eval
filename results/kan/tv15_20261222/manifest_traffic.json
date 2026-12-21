@@ -1,0 +1,38 @@
+{
+  "script": "tv15_new_windows.py",
+  "created_utc": "2026-12-21T23:15:41Z",
+  "git_commit": "003db38808ddef8135e0bb3458626c1437bc8f98",
+  "git_dirty": false,
+  "dirty_files": [],
+  "diff_sha256": null,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count": 9,
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": null,
+    "lightgbm": "4.7.0",
+    "xgboost": null,
+    "pyarrow": "26.0.0",
+    "optuna": null,
+    "slither-analyzer": null
+  },
+  "config": {
+    "cmd": "traffic",
+    "run": "results/kan/tv15_20261222",
+    "part": "0/1",
+    "scores": null,
+    "thresholds": null,
+    "dhl": "/tmp/dhl_new"
+  },
+  "data": {
+    "results/kan/tv15_20261222/days.csv": "b73284472ed74ffbe43802b3c7090c44d2574e65dcd1e2a8912a755b764f24c3",
+    "results/kan/tv15_20261222/curves_windows.csv": "c9f4521e52f19fae87d84f1c25a0f581b9edf3e58479155cf86a546493e97320",
+    "results/kan/tv13_20261221/curves_windows.csv": "901004ec3aadb0e30a23856c6643a869d9c7c584319630fa1b33717303e464d5",
+    "results/kan/tv12_20261220/day_counts.csv": "161a9553b54bd2ea9d49633819d43e2fe084a09f0552a103892db0188ea6f066"
+  },
+  "data_sets": {}
+}

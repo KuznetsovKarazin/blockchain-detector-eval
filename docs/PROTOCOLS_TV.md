@@ -385,7 +385,9 @@ the daily transaction volumes and the incident calendar were public by then. "Fr
 in round 6 means the same specification, not stored model objects: as in rounds 3-5,
 `tv12_attack_days.Setup` refits the seed-0 models deterministically on the historical K4
 training years and recomputes the fixed thresholds from the eight 2024 reference days; no
-observation of the later windows is used to fit a model, choose a budget or set a threshold.
+observation of the later windows is used to fit a model, choose a budget or calibrate F.
+S uses the previous 7,200 blocks, including the observed prefix of each evaluation
+window. This clarification was added on 2026-12-22.
 The protocol text above is left unchanged.
 
 Post hoc analyses (not in the round-6 plan; `scripts/tv16_round6_posthoc.py`, run
@@ -394,3 +396,27 @@ without the pilot day; overloaded days on the X8b and later calendars and their 
 extremes of the fixed threshold on all 20 windows; the capacity that cleared the 2025 windows
 for the X10b choices, carried over to the later weeks; sequential alarms that lie exactly at
 their threshold and the overloaded days under a strict comparison.
+
+### Release clarification and additional checks (2026-12-22)
+
+This dated note leaves the original decision rules in place. The six evaluation
+weeks were historical when X11 was recorded. X11a already included the queue at
+c = b, the number of weeks with open work and the clearing capacity. X11b included
+the 30 previously chosen pairs and three 2025 choices. The incident sensitivity
+was planned. Its updated source snapshot is the 18 December commit listed in
+`incident_lists.csv`. TV16 additionally transfers each policy's 2025 clearing
+capacity and compares the rules with and without equality at the cutoff.
+
+The following analyses were added after seeing results and are descriptive:
+
+* TV16 holds all cutoffs fixed and compares score >= cutoff with score > cutoff
+  for both policies on all 42 days, three models and ten budgets. Weekly queues
+  start empty. A capacity of ten per day is distinguished from the target b.
+* TV17 repeats the original seed-0 K4 logistic fit. It compares stable top-k on
+  probabilities with ranking on linear predictors, bounds attainable under ties
+  and independent uniform ordering within each tied group. It separately checks
+  the identities of the attacks flagged at b = 10 on fully processed days.
+* TV17 compares a ratio of mean recalls, a mean over defined step ratios and a
+  ratio of pooled detections on Elliptic. The original HV3(b) rule did not
+  specify a unique aggregation across steps. This check introduces no new
+  decision rule.
