@@ -1,0 +1,10 @@
+calendar,model,days,days_over_10_f,days_over_10_s
+x8b_98,logreg,98,66,59
+x8b_98,rf,98,14,56
+x8b_98,lgbm,98,37,45
+later_42,logreg,42,41,27
+later_42,rf,42,28,26
+later_42,lgbm,42,41,17
+sum_140,logreg,140,107,86
+sum_140,rf,140,42,82
+sum_140,lgbm,140,78,62

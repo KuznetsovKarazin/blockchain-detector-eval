@@ -445,3 +445,31 @@ Reading: the X8b direction (S closer to the budget, lower worst day, lower capac
 weeks that no earlier round used, and more strongly, because F drifts further from its
 budget. The pair-transfer failure of X10a also holds: 2025 load matches do not carry over.
 S still exceeds the budget on 17-27 of 42 days, so it is a better default, not a cap.
+
+### Round 6, post hoc checks (run `results/kan/tv16_20261221`)
+
+All figures below were also obtained in an independent re-implementation from the raw AWS
+tables (2,520 daily counts identical; the scores of 2026-10-15 identical for LightGBM and RF
+and within 6e-11 for logistic regression).
+
+* **Without the pilot week** (35 days, five windows), b = 10, MAE F to S: LightGBM 30.6 to
+  5.5, RF 28.4 to 8.0, logistic 66.1 to 11.3; S lower in 5 of 5 windows for every model. In
+  the pilot week without its pilot day RF has 6.33 (F) and 6.50 (S).
+* **Overloaded days at b = 10, F to S:** X8b 98 days 37 to 45, 14 to 56, 66 to 59 (LightGBM,
+  RF, logistic); later 42 days 41 to 17, 28 to 26, 41 to 27; sum over 140 days 78 to 62, 42
+  to 82, 107 to 86. The rise for two models belongs to the X8b calendar only.
+* **Single windows.** The later windows are not uniformly the worst for F: X8b windows of
+  2026-02-02 (LightGBM, MAE 79.4) and 2025-12-08 (logistic, 82.6) exceed every later LightGBM
+  window and five of the six later logistic windows. The period means are higher on the later
+  weeks. For RF in the week of 2026-10-12, S raises the overloaded days from 2 to 5 and the
+  end backlog from 12 to 15.
+* **Capacity carried over from 2025** (X10b choices; c* that cleared every 2025 window):
+  LightGBM S7 c* 10 in 2025, later mean 8.76, backlog in 3 of 6 later weeks at c = 10 (largest
+  9), c* 15 on the later weeks, largest day 38. F10 19 / 6 of 6 / 64 / 170; RF F20 28 / 6 / 120
+  / 381, S7 15 / 2 / 22 / 109; logistic F1 53 / 0 / 50 / 125, S3 30 / 0 / 24 / 76.
+* **Ties at the sequential threshold** (b = 10, inclusive comparison as in every primary
+  result): logistic regression 231 of 713 alarms lie exactly at the threshold, 217 of them at a
+  threshold of 1.0 (saturated scores); a strict comparison lowers its overloaded days from 27
+  to 19 (RF 26 to 25, 39 ties; LightGBM 17, no ties). On 2026-12-11 all 29 logistic alarms lie
+  at a threshold of 1.0. The logistic result depends on how ties at a saturated score are
+  broken.
