@@ -254,6 +254,54 @@ Windows (12 days, first day of each window = history only), mean (max) alarms/da
   >2× budget on 2–6/12 days at b1, ≤1/12 at b10. Label-free and real-time.
 - No attacks in these days: alarm load only, recall of the sequential rule not measured.
 
+## Round 3 (fixed 2026-12-20; run `results/kan/tv12_20261220`)
+
+Protocol: `docs/PROTOCOLS_TV.md`, round 3, committed with `window_inventory.csv` before any
+count. Frozen seed-0 models and thresholds of X7; nothing refitted. Check: 2025-02-01 reproduces
+its X7 alarm counts exactly (12/12 cells, `check_2025-02-01.csv`).
+
+**X8a, attack days** (`attack_detection*.csv`, `attack_day_workload.csv`). Each of the 13 test
+attacks of t2025 in its fully processed day, two full history days before it. Full-day attack
+scores equal the K4 sample scores (max abs diff 0.0); the sequential history lies inside the
+processed blocks for every attack.
+
+| model | b | detected: incident / full-2024 / sequential | other alarms on attack day: incident / full-2024 / sequential |
+|---|---|---|---|
+| LightGBM | 1 | 5 / 4 / 3 | 13.5 / 3.1 / 0.7 |
+| RF | 1 | 6 / 1 / 3 | 4.3 / 0.4 / 1.5 |
+| logreg | 1 | 5 / 5 / 4 | 8.8 / 9.4 / 6.4 |
+| LightGBM | 10 | 8 / 6 / 6 | 141.5 / 21.4 / 10.9 |
+| RF | 10 | 10 / 6 / 8 | 92.8 / 3.7 / 12.3 |
+| logreg | 10 | 7 / 5 / 5 | 71.7 / 24.9 / 14.5 |
+
+- The sequential rule never detects an attack that the incident-day threshold misses; the
+  incident-day threshold pays for its recall with 72–142 other alarms per attack day at b10.
+- At comparable load (full-2024 vs sequential): equal for LightGBM and logreg at b10, one fewer
+  at b1, RF +2 at both budgets. 3 of 13 attacks are missed by every model, rule and budget.
+
+**X8b, 14 new windows** (`day_counts.csv`, `window_summary*.csv`; 98 evaluation days,
+0.97–3.60 M transactions per day). 39 calendar candidates: 21 excluded for an incident within ±3
+days, 4 for overlap with the X7 days, none for missing data. All sequential rows have verified
+history; denominators are equal for both policies on every day. Full-2024 fixed vs sequential,
+seed 0, totals over 98 days:
+
+| model | b | MAE fixed → seq | days > b | days > 2b | excess above b | shortfall below b | max/day | windows MAE better / worse |
+|---|---|---|---|---|---|---|---|---|
+| LightGBM | 10 | 16.1 → 4.6 | 37 → 45 | 26 → 7 | 1250 → 270 | 330 → 178 | 166 → 29 | 13 / 0 |
+| RF | 10 | 10.3 → 6.1 | 14 → 56 | 11 → 14 | 371 → 411 | 639 → 182 | 92 → 46 | 12 / 2 |
+| logreg | 10 | 19.3 → 6.0 | 66 → 59 | 38 → 15 | 1715 → 494 | 174 → 97 | 359 → 46 | 14 / 0 |
+| LightGBM | 1 | 2.6 → 1.4 | 36 → 35 | 26 → 18 | 214 → 109 | 43 → 31 | 36 → 24 | 10 / 4 |
+| RF | 1 | 1.4 → 1.4 | 9 → 33 | 7 → 16 | 63 → 94 | 77 → 38 | 19 → 25 | 7 / 7 |
+| logreg | 1 | 8.3 → 5.4 | 65 → 66 | 57 → 48 | 793 → 514 | 19 → 17 | 57 → 36 | 10 / 3 |
+
+- The sequential rule removes the large overloads (days > 2b, maximum, excess) for LightGBM and
+  logreg. For RF, whose full-2024 threshold mostly under-alarms, it trades shortfall for more
+  days above budget and slightly more excess: a lower MAE is not the same as less overload.
+- The fixed LightGBM threshold drifts between years (b10 MAE 6.7 in 2025 windows, 28.7 in 2026),
+  the sequential one does not (3.9, 5.5).
+- No known incident on these days: workload only, not recall or false-positive rate. Seed 0, one
+  calendar grid; descriptive.
+
 ## Limits
 
 * K4 has 40 attacks and 5–13 per test split; all K4 numbers are descriptive.
