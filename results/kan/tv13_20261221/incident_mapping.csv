@@ -1,0 +1,41 @@
+date,name,poc,linked,found,found_days,year
+2021-10-27,CreamFinance,src/test/2021-10/Cream_2_exp.sol,1,1,2021-10-27,2021
+2022-06-16,InverseFinance,src/test/2022-06/InverseFinance_exp.sol,1,1,2022-06-16,2022
+2022-08-13,Circle,src/test/2022-08/Circle_exp1.sol,1,1,2022-08-13,2022
+2022-08-16,Circle,src/test/2022-08/Circle_exp2.sol,1,1,2022-08-16,2022
+2022-10-14,MEVBOTa47b,src/test/2022-10/MEVa47b_exp.sol,1,1,2022-10-13,2022
+2022-11-08,Kashi,src/test/2022-11/Kashi_exp.sol,1,1,2022-11-08,2022
+2023-01-11,RoeFinance,src/test/2023-01/RoeFinance_exp.sol,1,1,2023-01-11,2023
+2023-03-17,ParaSpace NFT,src/test/2023-03/Paraspace_exp_2.sol,1,1,2023-03-17,2023
+2023-05-31,ERC20TokenBank,src/test/2023-05/ERC20TokenBank_exp.sol,1,1,2023-05-31,2023
+2023-06-07,CompounderFinance,src/test/2023-06/CompounderFinance_exp.sol,1,1,2023-06-07,2023
+2023-06-06,VINU,src/test/2023-06/VINU_exp.sol,1,1,2023-06-06,2023
+2023-07-22,Conic Finance 02,src/test/2023-07/Conic02_exp.sol,1,1,2023-07-21,2023
+2023-08-19,BTC20,src/test/2023-08/BTC20_exp.sol,1,1,2023-08-19,2023
+2023-08-14,ZunamiProtocol,src/test/2023-08/Zunami_exp.sol,1,1,2023-08-13,2023
+2023-09-11,0x0DEX,src/test/2023-09/0x0DEX_exp.sol,1,1,2023-09-11,2023
+2023-10-08,pSeudoEth,src/test/2023-10/pSeudoEth_exp.sol,1,1,2023-10-08,2023
+2023-11-29,Burntbubba,src/test/2023-11/Burntbubba_exp.sol,1,1,2023-11-29,2023
+2023-12-11,GoodCompound,src/test/2023-12/GoodCompound_exp.sol,1,1,2023-12-11,2023
+2024-02-23,CompoundUni,src/test/2024-02/CompoundUni_exp.sol,1,1,2024-02-23,2024
+2024-06-10,UwULend,src/test/2024-06/UwuLend_First_exp.sol,1,1,2024-06-10,2024
+2024-06-10,UwULend,src/test/2024-06/UwuLend_Second_exp.sol,1,0,,2024
+2024-08-16,Zenterest,src/test/2024-08/Zenterest_exp.sol,1,1,2024-08-16,2024
+2024-09-05,HANAToken,src/test/2024-09/HANAToken_exp.sol,1,0,,2024
+2024-09-23,PestoToken,src/test/2024-09/PestoToken_exp.sol,1,1,2024-09-23,2024
+2024-10-01,FireToken,src/test/2024-10/FireToken_exp.sol,1,1,2024-10-01,2024
+2024-10-13,MorphoBlue,src/test/2024-10/MorphoBlue_exp.sol,1,1,2024-10-13,2024
+2024-11-14,vETH,src/test/2024-11/vETH_exp.sol,3,3,2024-11-14,2024
+2025-01-01,LAURAToken,src/test/2025-01/LAURAToken_exp.sol,1,1,2025-01-01,2025
+2025-02-11,Scorch,src/test/2025-02/Scorch_exp.sol,1,1,2025-02-11,2025
+2025-04-07,AmpKashi,src/test/2025-04/AmpKashi_exp.sol,1,1,2025-04-07,2025
+2025-06-23,GradientMakerPool,src/test/2025-06/GradientMakerPool_exp.sol,1,1,2025-06-23,2025
+2025-06-26,ResupplyFi,src/test/2025-06/ResupplyFi_exp.sol,1,1,2025-06-26,2025
+2025-07-24,EmptySetReserve,src/test/2025-07/EmptySetReserve_exp.sol,1,1,2025-07-24,2025
+2025-08-19,PresaleV5,src/test/2025-08/PresaleV5_exp.sol,1,1,2025-08-19,2025
+2025-11-10,DRLVaultV3,src/test/2025-11/DRLVaultV3_exp.sol,1,1,2025-11-10,2025
+2026-01-20,Makina,src/test/2026-01/makina_exp.sol,1,1,2026-01-20,2026
+2026-03-02,Curve LlamaLend,src/test/2026-03/Curve_LlamaLend_exp.sol,1,1,2026-03-02,2026
+2026-03-15,StakeOnMe,src/test/2026-03/unverified_237d_exp.sol,1,1,2026-03-15,2026
+2026-04-20,ThetanutsVaultShareRounding,src/test/2026-04/ThetanutsVaultShareRounding_exp.sol,1,1,2026-04-20,2026
+2026-07-01,edel-xstock,src/test/2026-07/edel-xstock_exp.sol,1,1,2026-07-01,2026

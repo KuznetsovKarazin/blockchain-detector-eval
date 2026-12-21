@@ -1,0 +1,10 @@
+{
+  "wallet_rows": 1268260,
+  "wallet_duplicate_address_step_rows": 347569,
+  "labelled_rows": 367472,
+  "labelled_addresses": 265354,
+  "labelled_duplicate_address_step_rows": 76053,
+  "illicit_first_rows_without_illicit_tx": 153,
+  "illicit_addresses_without_illicit_tx_at_first_step": 108,
+  "illicit_addresses": 14266
+}

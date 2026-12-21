@@ -4,7 +4,16 @@ Each release is tagged on GitHub. Superseded runs are listed in
 `results/README.md`; the large superseded K4 runs are removed from the working
 tree and remain in the release that produced them (0.5.0, 0.5.1).
 
-## Unreleased (round 3 of the temporal validity study, 2026-12-21)
+## Unreleased (rounds 3-4 of the temporal validity study, 2026-12-21)
+
+Round 4 (`docs/PROTOCOLS_TV.md`, fixed before its runs): `scripts/tv13_round4.py` (X9a matched-load
+curves, X9b resampling, X9c block ledger, X9d broader incident list, X9f incident mapping,
+post hoc queue), `scripts/tv13_wallet_audit.py`, `scripts/tv13_figure.py`; option `--features
+{af_nb,local,tx}` and `--windows` in `scripts/tv2_rolling_elliptic.py` (X9e). Results in
+`results/kan/tv13_20261221/`, `results/transactions/tv2_20261221_{local,tx}/`,
+`results/transactions/tv13_wallet_audit/`.
+
+### Round 3
 
 Round 3 of `docs/PROTOCOLS_TV.md` (fixed 2026-12-20 before any count). No earlier run is changed.
 

@@ -1,0 +1,34 @@
+{
+  "script": "tv13_wallet_audit.py",
+  "created_utc": "2026-12-21T10:35:56Z",
+  "git_commit": "f96370ebdeb0e2b16247bb566c0bb1f6103a0fa7",
+  "git_dirty": true,
+  "dirty_files": [
+    "scripts/tv2_rolling_elliptic.py",
+    "scripts/tv13_figure.py",
+    "scripts/tv13_round4.py",
+    "scripts/tv13_wallet_audit.py"
+  ],
+  "diff_sha256": "be8877f1e9379d89b49daf1ddbbeb199836749588a65135c13b160929d12d69a",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.14.1",
+    "lightgbm": "4.7.0",
+    "xgboost": null,
+    "pyarrow": "26.0.0",
+    "optuna": "5.0.0",
+    "slither-analyzer": "0.11.6"
+  },
+  "config": {
+    "data": "data/raw/ellipticpp",
+    "run": "results/transactions/tv13_wallet_audit"
+  },
+  "data": {},
+  "data_sets": {}
+}
