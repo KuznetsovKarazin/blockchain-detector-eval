@@ -27,7 +27,6 @@ import gc
 import importlib.util
 import json
 import sys
-import time
 from pathlib import Path
 
 import numpy as np
@@ -36,9 +35,14 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from bal.data import defi as D                                    # noqa: E402
-from bal.models.kan import kan_param_count                        # noqa: E402
-from bal.utils.repro import atomic_to_csv, dump_json, set_seed, write_manifest   # noqa: E402
+from bal.data import defi as D
+from bal.models.kan import kan_param_count
+from bal.utils.repro import (
+    atomic_to_csv,
+    dump_json,
+    set_seed,
+    write_manifest,
+)
 
 
 def _load(name, file):
@@ -49,7 +53,8 @@ def _load(name, file):
 
 
 sys.path.insert(0, str(ROOT / "scripts"))
-import tv11_full_days as TV11                                     # noqa: E402  (importable: spawned extraction)
+import tv11_full_days as TV11
+
 TV4, K4, FULL = TV11.TV4, TV11.K4, TV11.FULL
 BUDGETS, MODELS, CHUNK, HISTORY = TV11.BUDGETS, TV11.MODELS, TV11.CHUNK, TV11.HISTORY
 TV11_RUN = Path("results/kan/tv11_20261104")

@@ -13,8 +13,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-import tv11_full_days as TV11                                     # noqa: E402
-from bal.data import defi as D                                    # noqa: E402
+import tv11_full_days as TV11
+
+from bal.data import defi as D
 
 
 def todo(cmd, run):
