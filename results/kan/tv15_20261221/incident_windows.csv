@@ -1,0 +1,13 @@
+list,window_id,incident_dates_within_3d,kept
+repository,w20260928,,True
+repository,w20261012,,True
+repository,w20261026,,True
+repository,w20261109,,True
+repository,w20261123,,True
+repository,w20261207,,True
+updated,w20260928,,True
+updated,w20261012,2026-10-19,False
+updated,w20261026,2026-10-24,False
+updated,w20261109,2026-11-10;2026-11-18,False
+updated,w20261123,2026-12-02,False
+updated,w20261207,2026-12-15,False

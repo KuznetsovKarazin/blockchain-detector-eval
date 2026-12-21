@@ -406,3 +406,42 @@ incident list at +-3 days.
   wallet labels are themselves derived from transaction labels (audit
   above), so the wallet task is close to "has this address been in an
   illicit transaction yet".
+
+## Round 6 (prospective, protocol written 2026-12-21 before scoring; run `results/kan/tv15_20261221`)
+
+Six new seven-day windows on the continued X8b grid (evaluation weeks from 2026-09-28 to
+2026-12-13, 42 evaluation and 12 history days, 1.50-2.09 million successful transactions per
+day), frozen seed-0 models and thresholds of rounds 3-5. No day is missing. On 2026-09-28 the
+fixed threshold F raises 154 (LightGBM), 200 (RF) and 18 (logistic regression) alarms at ten
+per day, the counts reported independently for that day before this run.
+
+* **X11a, F vs S at ten per day.** Mean absolute deviation from the budget, F to S: LightGBM
+  31.2 to 6.1, RF 29.1 to 10.5, logistic regression 56.7 to 9.9; S is lower in 6 of 6 windows
+  for every model. Days above the budget: 41 to 17, 28 to 26, 41 to 27 of 42; above twice the
+  budget 28 to 5, 16 to 7, 30 to 12. Largest day 170 to 52, 226 to 130, 427 to 103. Total
+  alarms 1,718 to 508, 1,545 to 692, 2,799 to 713. The shortfall rises (6 to 85, 48 to 84, 2
+  to 62). Queue at c = 10: every window ends with a backlog under both rules; the largest
+  end-of-window backlog falls from 274 to 38, 347 to 125 and 951 to 128, and the capacity that
+  clears every window from 64 to 20, 64 to 28 and 427 to 29 per day. At one per day S is lower
+  in 6, 5 and 6 of 6 windows (MAE 4.6 to 1.0, 3.8 to 1.5, 18.7 to 9.2).
+* **X11b, transfer.** The 30 pairs formed on 2025: median gap 74%, 0 within 5 / 10 / 20%; in
+  all 30 the sequential member of the pair has the lower load. The 2025 capacity choices
+  (mean load at most 10 on 2025): F gives 40.9 (LightGBM b = 10), 68.0 (RF b = 20) and 19.7
+  (logistic b = 1) per day; S gives 8.8 (b = 7), 12.2 (b = 7) and 10.8 (b = 3). Only the
+  LightGBM sequential choice stays within ten per day on average.
+* **X11c, traffic.** Successful transactions per day: 1.40 million (2025 X8b windows), 2.31
+  million (2026 X8b), 1.86 million (new weeks). F alarms per million transactions at b = 10:
+  LightGBM 5.1, 15.5, 22.0; RF 3.3, 4.7, 19.8; logistic 17.5, 11.9, 35.8. The rise of the
+  fixed-threshold load on the new weeks is therefore not a volume effect. S stays at 5.0-9.1
+  per million.
+* **Sensitivity, updated incident list.** The repository list (DeFiHackLabs checkout of
+  2026-10-21, 146 entries) is clear of all six windows (+-3 days). A checkout of 2026-12-18
+  (155 entries) has incident dates near five of them; only the window of 2026-09-28 passes.
+  On that window S is lower than F for all three models at ten per day (MAE 34.0 to 9.4,
+  32.6 to 22.7, 9.9 to 3.1). The incident transactions of the new entries are not removed
+  from the stream of the other windows.
+
+Reading: the X8b direction (S closer to the budget, lower worst day, lower capacity) holds on
+weeks that no earlier round used, and more strongly, because F drifts further from its
+budget. The pair-transfer failure of X10a also holds: 2025 load matches do not carry over.
+S still exceeds the budget on 17-27 of 42 days, so it is a better default, not a cap.

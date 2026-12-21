@@ -339,3 +339,37 @@ models, existing score caches; script `scripts/tv14_round5.py`, run
 * **X10e, attack-day sensitivity (K4, b = 10).** X8a other alarms with one attack
   day left out at a time, by year, and dates of targets missed by all rules on
   the X9a grid.
+
+## Round 6 (written 2026-12-21, before any score of its days was computed in this repository)
+
+Context: the review of the round-5 manuscript proposed a check of the transfer result on
+weeks that no earlier round used, and fixed a calendar and an analysis plan before its own
+scoring. Its author then scored the first evaluation day (2026-09-28) with refitted models
+and reported fixed-threshold counts for that day; we have read those counts. Nothing else of
+the new weeks is known to us. This round adopts that calendar and plan unchanged. Script
+`scripts/tv15_new_windows.py`, run `results/kan/tv15_20261221`. Frozen seed-0 models and
+thresholds of rounds 3-5; nothing is refitted or re-selected.
+
+* **Calendar.** The X8b grid continued every 14 days after its last listed window: all six
+  windows that ended by 2026-12-21, evaluation weeks starting 2026-09-28, 10-12, 10-26,
+  11-09, 11-23 and 12-07 (UTC), each with two preceding history days; 42 evaluation and 12
+  history days. No window is removed for incidents. The stream is every successful
+  transaction after removal of the incident transactions of the repository's existing
+  incident list, as in X8. Missing days are reported, never replaced or set to zero.
+* **X11a, primary.** Fixed threshold F (eight fully processed 2024 quiet days) versus the
+  sequential rule S at b = 10 (and b = 1): per model and window, MAE from b, days > b and
+  > 2b, excess, shortfall, largest day, total alarms; paired window differences S - F of the
+  MAE, their mean and the number of windows in which S is lower. Queue at c = b from an
+  empty queue per window: end-of-window and largest backlog, weeks with backlog, and the
+  capacity c* that clears each window.
+* **X11b, transfer.** The 30 X10a pairs formed on 2025 (unchanged) and the three
+  X10b capacity choices of 2025 (LightGBM 10 / 7, RF 20 / 7, logreg 1 / 3): load gap
+  g = |A_S - A_F| / A_F on the new weeks (undefined if A_F = 0, counted), median, pairs within
+  5 / 10 / 20 %, and for the capacity choices the mean load, days > 10 and excess. No new
+  selection is made on the new weeks.
+* **X11c, traffic.** Successful transactions per day and alarms per million transactions on
+  the new weeks against the 2025 and 2026 X8b windows (description of the stream only).
+* **Sensitivity (reported separately).** The windows that pass the X8b incident filter
+  (+-3 days) with an incident list updated to 2026-12-21.
+Detection and false-positive rates are not estimated: there are no labelled attacks in this
+round.

@@ -4,7 +4,12 @@ Each release is tagged on GitHub. Superseded runs are listed in
 `results/README.md`; the large superseded K4 runs are removed from the working
 tree and remain in the release that produced them (0.5.0, 0.5.1).
 
-## Unreleased (rounds 3-5 of the temporal validity study, 2026-12-21)
+## Unreleased (rounds 3-6 of the temporal validity study, 2026-12-21)
+
+Round 6 (prospective, `docs/PROTOCOLS_TV.md`, fixed before scoring): `scripts/tv15_new_windows.py`
+(score six new weeks Sep-Dec 2026 into the full-day cache, X11a fixed vs sequential and queue,
+X11b transfer of the 2025 pairs and capacity choices, X11c traffic, incident-list sensitivity);
+results in `results/kan/tv15_20261221/`.
 
 Round 5 (exploratory, `docs/PROTOCOLS_TV.md`): `scripts/tv14_round5.py` (X10a pair transfer,
 X10b capacity-chosen budgets, X10c review capacity, X10d analytic sampling risk, X10e

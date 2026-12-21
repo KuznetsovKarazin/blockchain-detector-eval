@@ -1,0 +1,7 @@
+budget,model,mean_mae_diff_s_minus_f,windows_s_lower,windows,weeks_backlog_f,weeks_backlog_s,max_end_backlog_f,max_end_backlog_s,max_backlog_f,max_backlog_s,cstar_max_f,cstar_max_s
+1,lgbm,-3.642857142857143,6,6,6,4,64,5,64,6,16,5
+1,logreg,-9.523809523809524,6,6,6,6,282,158,282,158,50,24
+1,rf,-2.357142857142857,5,6,6,6,39,11,39,13,16,3
+10,lgbm,-25.047619047619047,6,6,6,6,274,38,274,44,64,20
+10,logreg,-46.80952380952382,6,6,6,6,951,128,951,128,427,29
+10,rf,-18.5952380952381,6,6,6,6,347,125,352,125,64,28
