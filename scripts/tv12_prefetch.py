@@ -37,16 +37,24 @@ def todo(cmd, run):
             if not (TV11.FULL / d / "features.parquet").exists() and not (TV11.FULL / "scores" / f"{d}.npz").exists()]
 
 
+def _run(d, e):
+    """Skip a day another prefetch process has started (its raw folder exists) or finished."""
+    if (TV11.FULL / d / "raw").exists() or (TV11.FULL / d / "features.parquet").exists():
+        return
+    TV11._extract(d, e)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["attacks", "windows"])
     ap.add_argument("--run", default=None)
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--reverse", action="store_true", help="work from the end of the list (second process)")
     a = ap.parse_args()
-    jobs = todo(a.cmd, a.run)
+    jobs = todo(a.cmd, a.run)[::-1] if a.reverse else todo(a.cmd, a.run)
     print(len(jobs), "days to extract", flush=True)
     with ProcessPoolExecutor(a.workers, mp_context=get_context("spawn"), max_tasks_per_child=1) as ex:
-        futs = [ex.submit(TV11._extract, d, e) for d, e in jobs]
+        futs = [ex.submit(_run, d, e) for d, e in jobs]
         for f in futs:
             f.result()
 

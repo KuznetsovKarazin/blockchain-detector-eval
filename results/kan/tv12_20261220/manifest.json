@@ -1,0 +1,36 @@
+{
+  "script": "tv12_attack_days.py",
+  "created_utc": "2026-12-21T03:18:15Z",
+  "git_commit": "8811a0c18b3136ce9835dcdb6970ed73980840df",
+  "git_dirty": true,
+  "dirty_files": [
+    "scripts/tv12_prefetch.py"
+  ],
+  "diff_sha256": "df9875edf82d7da112db4365f544c4cfd4b6f3fbef0eef7e9e68f2321bee6c6f",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.14.1",
+    "lightgbm": "4.7.0",
+    "xgboost": null,
+    "pyarrow": "26.0.0",
+    "optuna": "5.0.0",
+    "slither-analyzer": "0.11.6"
+  },
+  "config": {
+    "cmd": "attacks",
+    "run": "results/kan/tv12_20261220",
+    "date": "2025-02-01"
+  },
+  "data": {
+    "results/kan/k4_20261024_204829/features.parquet": "7db6a6728b02f51d62bbd0c282254eb5f2bf4e99fca7c87be806cb4021b22671"
+  },
+  "data_sets": {},
+  "split": "t2025",
+  "cmd": "attacks"
+}

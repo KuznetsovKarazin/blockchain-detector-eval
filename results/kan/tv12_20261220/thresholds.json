@@ -1,0 +1,14 @@
+{
+  "logreg|1|fixed_incident": 0.9999991655349731,
+  "logreg|1|fixed_quiet_full": 0.9999988079071045,
+  "logreg|10|fixed_incident": 0.9995694756507874,
+  "logreg|10|fixed_quiet_full": 0.9999395608901978,
+  "rf|1|fixed_incident": 0.104,
+  "rf|1|fixed_quiet_full": 0.25,
+  "rf|10|fixed_incident": 0.024,
+  "rf|10|fixed_quiet_full": 0.114,
+  "lgbm|1|fixed_incident": 0.006560599531016172,
+  "lgbm|1|fixed_quiet_full": 0.14155952393391633,
+  "lgbm|10|fixed_incident": 8.198480982629265e-05,
+  "lgbm|10|fixed_quiet_full": 0.001935371343887147
+}
