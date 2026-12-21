@@ -36,7 +36,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from bal.data import defi as D
-from bal.models.kan import kan_param_count
 from bal.utils.repro import (
     atomic_to_csv,
     dump_json,
@@ -74,6 +73,7 @@ class Setup:
         tr = year <= tr_end
         va = year == va_year
         self.te = np.isin(year, te_years)
+        from bal.models.kan import kan_param_count
         h = max(1, round((kan_param_count([X.shape[1], 8, 1], 5) - 1) / (X.shape[1] + 2)))
         self.models, self.s = {}, {}
         for name in MODELS:

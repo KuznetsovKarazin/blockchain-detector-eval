@@ -19,8 +19,8 @@ listed at its end). Decision rules are evaluated by
 |---|---|---|
 | HV1 | **Not supported** (part 1 holds by a wide margin, part 2 fails) | Causal features beat lifetime features under the temporal split by 0.28–0.31 AP and do *not* lose anything under the random split. |
 | HV2 | Elliptic **not supported** (τ = 0.47); K4 **supported** (τ = 0.82, best AP varies 2.0×) | Trees rank first at every cut-off on both data sets, but on Elliptic the order below them moves and collapses at c = 40. |
-| HV3 | Elliptic part 1 **not supported**, part 2 supported; K4 part 1 **supported**, part 2 **not supported** (logistic regression) | On Elliptic the fixed threshold mostly *under*-alarms; on K4 it over-alarms 5–8× on quiet days. Top-k keeps the budget by construction. |
-| HV4 | **Supported** (both parts) | PSI and the domain classifier do not track AP; the EM estimate of the illicit share goes to 0 from step 43 while the true share is 0.3–11.8 %. |
+| HV3 | Elliptic part 1 **not supported**, part 2 supported for mean step recalls only; K4 part 1 **supported**, part 2 **not supported** (logistic regression) | On Elliptic the fixed threshold mostly *under*-alarms; on K4 it over-alarms 5–8× on quiet days. Top-k keeps the budget by construction. |
+| HV4 | Elliptic meets the stated criteria. K4 uses a separate rank diagnostic. | PSI and the domain classifier do not track AP; the EM estimate of the illicit share goes to 0 from step 43 while the true share is 0.3–11.8 %. |
 | HV5 | **Supported** | Without set-up features LightGBM test AP falls from 0.21 to 0.03; without mechanism features it rises to 0.28. |
 
 ## HV1 / X1 — causal wallet features
@@ -86,8 +86,8 @@ per split these are descriptive numbers, no tests (protocol).
 
 ## HV3 / X3 / X4 — thresholds and budgets
 
-K4 t2025, alarms per day on the 14 quiet test days (the deployment-like
-false-alarm rate) and recall on the 13 attacks, budget 1 alarm/day:
+K4 t2025, alarms per day on the 14 quiet test days (a measure of
+workload on a reference calendar) and recall on the 13 attacks, budget 1 alarm/day:
 
 | Model | fixed on incident days: alarms, recall | fixed on quiet days: alarms, recall | top-k: alarms, recall |
 |---|---|---|---|
@@ -107,12 +107,14 @@ the excess comes from the change between years, not from the difference
 between incident and quiet days.
 
 Elliptic (budget as share of all transactions of the step, mean over the 25
-test steps): fixed thresholds give 0.4–1.7× the plan; the tree ensembles and
+test steps): fixed thresholds give 0.4–1.7× the plan; the tree ensembles
 under-alarm at 1 % (achieved/planned 0.59 for LightGBM, 0.44 for RF; below
 half the plan in 68 % and 79 % of the steps), logistic regression
 over-alarms 1.6× at both budgets and the MLP 1.4× at 1 %. No
 model exceeds 2× at both budgets: part 1 not supported. Top-k vs fixed recall:
-median ratio 1.05, minimum 0.59: part 2 supported. The rolling quantile over
+median ratio 1.05, minimum 0.59 using the ratio of unweighted mean step recalls.
+Part 2 depends on aggregation. The pooled ratio for logistic regression at 1%
+is 89/216 = 0.412 (TV17). The rolling quantile over
 the previous 3 steps sits between the two.
 
 ## HV4 / X6 — label-free monitors
@@ -407,7 +409,7 @@ incident list at +-3 days.
   above), so the wallet task is close to "has this address been in an
   illicit transaction yet".
 
-## Round 6 (prospective, protocol written 2026-12-21 before scoring; run `results/kan/tv15_20261221`)
+## Round 6 (calendar before the pilot, plan recorded after the pilot, run `results/kan/tv15_20261221`)
 
 Six new seven-day windows on the continued X8b grid (evaluation weeks from 2026-09-28 to
 2026-12-13, 42 evaluation and 12 history days, 1.50-2.09 million successful transactions per
@@ -473,3 +475,51 @@ and within 6e-11 for logistic regression).
   to 19 (RF 26 to 25, 39 ties; LightGBM 17, no ties). On 2026-12-11 all 29 logistic alarms lie
   at a threshold of 1.0. The logistic result depends on how ties at a saturated score are
   broken.
+
+## Release checks (2026-12-22, post hoc)
+
+The [release guide](TV_RELEASE_0.9.0.md) gives commands and data boundaries.
+The replay of the six later weeks covers 98,793,364 successful transactions
+over 54 dates, including 12 days of history. All 2,520 daily workload cells
+agree with the original run.
+
+### TV16. Equality at the cutoff
+
+At b = 10 the weekly MAE of S is lower in all six weeks for all three models
+under either convention applied to both policies. Strict comparisons change
+the number of sequential alerts from 713 to 482 for LR and from 692 to 653
+for RF. Overloaded days change from 27 to 19 and from 26 to 25, respectively.
+LightGBM stays at 508 alerts and 17 overloaded days. For the LR budget of
+three chosen on 2025 data, 385 of 452 alerts equal the threshold. A strict
+comparison leaves 67 alerts and increases days without alerts from one to 22.
+The later windows provide no measurement of the change in attack recall.
+
+With a separate LightGBM budget of seven selected on 2025 data, S averaged
+8.76 alerts per day. At ten reviews per day, three of the six weeks ended with
+open tasks. Closing every week required 15 reviews per day and closing every
+day required 38 on this calendar, assuming an empty queue at each week's start.
+
+### TV17. Score representation and recall
+
+On the sampled K4 attack days, three LR targets shared the highest probability
+in groups of 2, 16 and 36 unit-weight transactions. Stable top-1 selected the
+attack on 1 July 2026. Ranking by the linear predictor selected the attack on
+26 June 2025. Both recovered one of 13 attacks against five for I, a ratio of
+0.20. The expected top-1 recall under independent uniform permutations is
+(1/2 + 1/16 + 1/36)/13 = 0.0454. The conditional probability of recovering
+all three is 1/1152. This calculation describes ties on these fixed data.
+At k = 10 the two rankings recovered eight and seven attacks, respectively.
+
+On the 13 full attack days, the sets flagged at b = 10 by F and S coincided
+for LightGBM (six) and LR (five). RF shared six and added two under S.
+On Elliptic, LR at 1% retained 0.5872 of fixed recall as a ratio of two means.
+Ten of 25 denominators vanish. The mean over the 15 defined ratios is 0.6477
+and pooling detections gives 89/216 = 0.4120. Only the first two summaries
+exceed 0.5. We report the aggregation convention alongside the result.
+
+The sign of the EM prevalence error across feature sets is an additional
+observation. HV4(a) specified AP. The K4 negative within-day rank comparison
+is a separate diagnostic. Under P3 on Elliptic++, the full-history variant
+keeps the send/receive counts at the current step. The small gap 0.555 vs
+0.548 describes this change of cumulative features. The effect of restricting
+the original 55 features to their observed prefix remains unknown.

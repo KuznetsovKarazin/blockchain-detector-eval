@@ -1,0 +1,55 @@
+{
+  "script": "tv17_score_sensitivity.py",
+  "created_utc": "2026-12-21T23:12:54Z",
+  "git_commit": "31fde6acd2a4e38020127352381c2a8eccbe9436",
+  "git_dirty": false,
+  "dirty_files": [],
+  "diff_sha256": null,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count": 9,
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": null,
+    "lightgbm": "4.7.0",
+    "xgboost": null,
+    "pyarrow": "26.0.0",
+    "optuna": null,
+    "slither-analyzer": null
+  },
+  "config": {
+    "status": "post hoc",
+    "split": "t2025",
+    "model": "logreg",
+    "seed": 0,
+    "window": "all",
+    "budgets": [
+      1,
+      10
+    ],
+    "elliptic_budget": 0.01,
+    "threads": 1,
+    "full_day_overlap_budget": 10
+  },
+  "data": {
+    "results/kan/k4_20261024_204829/features.parquet": "7db6a6728b02f51d62bbd0c282254eb5f2bf4e99fca7c87be806cb4021b22671",
+    "results/transactions/tv2_20261030_x2/rolling_long.csv": "e32e92272aa3bc1c855a4ec23011cfc05884061d3bb65957e58cbb977fc1a886",
+    "results/kan/tv4_20261031_005129/ranking.csv": "22fe1c29b4a87adc47a27c591b2b5f7a8738f3aa48345d3d5b5e809e2fe349ec",
+    "results/kan/tv4_20261031_005129/thresholds.csv": "47f017484b8e6fd047ab2860ebcbe33b29c79c59189cc43b9f664e8d6ccc111d",
+    "results/kan/tv12_20261220/attack_score_check.csv": "ec019e7b9fa7e0a726700bc7654e0b5a5d5d795123c534dab0862248480ff51c",
+    "results/kan/tv12_20261220/attack_detection.csv": "5f456fd51aa16022d37e6bd6bd7341ebc9547f510aa9467b095b5c6ddb7b05dc"
+  },
+  "data_sets": {},
+  "output_sha256": {
+    "Elliptic_LR_1pct_steps.csv": "224351d235f790a188dfb6f263e72090cbbbaf9f20095af75cf665e157f0468f",
+    "Elliptic_LR_1pct_summary.csv": "e13aad361d04817d02625f58e28d5a2e709451df4452fb9b02eacc1d509214ee",
+    "K4_LR_AP.csv": "c6a3e5ea58bbbbca4f96b4506e42185c66e1d6a776fe1592c56bfdd26b55fea4",
+    "K4_LR_by_attack.csv": "0f8f9fbb3a6582aa6ba718baeb1b4a43ce469a12820072626e49e0fc5cb55462",
+    "K4_LR_summary.csv": "20a850f08d361b89215e22c94e23ca3b7e44be9b1b0c8fe8c8c2a068cfa62e31",
+    "K4_LR_uniform_ties.csv": "a9788ea2be507aa22e57e977af2251b84659b00d2394bc95c77baea553d473f1",
+    "K4_attack_days_overlap.csv": "ab93f0094fa2d52f90dc3633e0333acc11c95dc0e7d9f36f88f36e9d2c1ae1a3"
+  }
+}

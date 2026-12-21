@@ -94,7 +94,6 @@ from sklearn.model_selection import GroupKFold
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from bal.data.defi import load_incidents                                   # noqa: E402
 from bal.features.defi_features import FEATURES, day_features            # noqa: E402
-from bal.models.kan import kan_param_count                                # noqa: E402
 from bal.models.tabular import TorchClassifier, lightgbm, logreg, random_forest  # noqa: E402
 from bal.utils.repro import dump_json, set_seed, write_manifest          # noqa: E402
 
@@ -295,6 +294,7 @@ def main():
     va = ((df.day > TRAIN_END) & (df.day <= VAL_END)).to_numpy()
     te = (df.day > VAL_END).to_numpy()
     d = X.shape[1]
+    from bal.models.kan import kan_param_count
     h = max(1, round((kan_param_count([d, 8, 1], 5) - 1) / (d + 2)))
     summary = {"n_rows": int(len(df)), "n_days": int(df.day.nunique()), "n_incidents": len(incs),
                "positives": {"train": int(y[tr].sum()), "val": int(y[va].sum()), "test": int(y[te].sum())},

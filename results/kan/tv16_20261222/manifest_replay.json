@@ -1,0 +1,36 @@
+{
+  "checked_cells": 2520,
+  "data": {
+    "results/kan/tv11_20261104/dates.json": "987fdb162255f0938894c7bd487a18bbe0fb80ae4795623d166652bebc362be8",
+    "results/kan/tv11_20261104/full_days.csv": "edf84d9c66852872049d28a384d000282b15806ed555cb0a4f7929a6ce7a44b7",
+    "results/kan/tv15_20261221/calendar.csv": "2ec00f1ee9e6b7bc0ac2670dd7b89cd85ca69068c75a694ec34f084e8b75d3aa",
+    "results/kan/tv15_20261221/curves_windows.csv": "c9f4521e52f19fae87d84f1c25a0f581b9edf3e58479155cf86a546493e97320",
+    "results/kan/tv15_20261221/days.csv": "b73284472ed74ffbe43802b3c7090c44d2574e65dcd1e2a8912a755b764f24c3",
+    "results/kan/tv15_replay_20261222/aws.csv": "503d4ece2e975a261b370baba253e2248b0a40137dc3f631d456cedbe0ce1b13",
+    "results/kan/tv15_replay_20261222/calibration.json": "ecf36bbaaad47341729a8cd87747ba25b1306bc5059a6f038f949140b6d99948",
+    "results/kan/tv15_replay_20261222/compact.json": "83036867ba77f05b43c8b89649baec41ec3f686ef702e0f1312c21a2a183676e",
+    "results/kan/tv15_replay_20261222/tails.jsonl.xz": "a4be8c4b3b12265e5530d9ee8f9dcd27a113ec063507b64f668ab0d3b91f460a"
+  },
+  "days": 54,
+  "grid": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    10,
+    15,
+    20,
+    30,
+    50
+  ],
+  "history_blocks": 7200,
+  "output_sha256": {
+    "counts.csv": "eab93f03f03a3c5bf751ae00d6651f364a402deb27eb86ad279ec035d1f98e68",
+    "thresholds.json": "f177971ec2b2a5656bef229ae9d95db97f5331c3a7b74f39ddb3cf2da4221d65"
+  },
+  "script": "tv15_compact_replay.py",
+  "script_sha256": "4e3e28925152425776751ab235e3cc515e949a4e7ccc5e156922e0f4ba09b517",
+  "total_rows": 98793364,
+  "update_blocks": 300
+}

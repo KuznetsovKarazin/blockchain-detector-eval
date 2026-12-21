@@ -4,9 +4,23 @@ Each release is tagged on GitHub. Superseded runs are listed in
 `results/README.md`; the large superseded K4 runs are removed from the working
 tree and remain in the release that produced them (0.5.0, 0.5.1).
 
-## Unreleased (rounds 3-6 of the temporal validity study, 2026-12-21)
+## 0.9.0 — 2026-12-22
 
-Round 6 (prospective, `docs/PROTOCOLS_TV.md`, fixed before scoring): `scripts/tv15_new_windows.py`
+### Reproducibility and sensitivity checks
+
+* TV15 validates complete extraction partitions, rejects missing days, accepts
+  independent score directories and saved calibration cutoffs, and hashes inputs.
+  Compact score tails reproduce all 2,520 daily counts without network access.
+* TV16 reproduces the six original tables. Its additional 120 rows compare strict
+  and inclusive thresholds under fixed budgets and measure weekly backlog.
+* TV17 refits the K4 logistic model, checks weighted top-k ties and attack identities,
+  and separates three ways to aggregate recall on Elliptic.
+* Release guide, pinned replay environment and verification command in
+  [TV_RELEASE_0.9.0.md](docs/TV_RELEASE_0.9.0.md). The original folders are preserved.
+
+### Temporal validity, rounds 3–6
+
+Round 6 (calendar before pilot, analysis plan after first-day fixed counts, `docs/PROTOCOLS_TV.md`): `scripts/tv15_new_windows.py`
 (score six new weeks Sep-Dec 2026 into the full-day cache, X11a fixed vs sequential and queue,
 X11b transfer of the 2025 pairs and capacity choices, X11c traffic, incident-list sensitivity);
 results in `results/kan/tv15_20261221/`.
