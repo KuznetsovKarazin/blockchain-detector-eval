@@ -1,0 +1,15 @@
+window_id,broad_incidents_within_3d,pocs,kept
+w20250120,1,src/test/2025-01/MCAI_exp.sol,False
+w20250217,2,src/test/2025-02/Bybit_exp.sol;src/test/2025-02/HegicOptions_exp.sol,False
+w20250317,0,,True
+w20250512,0,,True
+w20250804,1,src/test/2025-08/coinbase_exp.sol,False
+w20251013,0,,True
+w20251027,1,src/test/2025-11/BalancerV2_exp.sol,False
+w20251208,0,,True
+w20260105,1,src/test/2026-01/Truebit_exp.sol,False
+w20260202,0,,True
+w20260330,0,,True
+w20260427,3,src/test/2026-04/RWAVault_exp.sol;src/test/2026-04/unverified_a152_exp.sol;src/test/2026-05/Ekubo_exp.sol,False
+w20260511,3,src/test/2026-05/AdsharesBridge_exp.sol;src/test/2026-05/MAPProtocol_exp.sol;src/test/2026-05/VerusBridge_exp.sol,False
+w20260817,3,src/test/2026-08/ArrakisGUNI_exp.sol;src/test/2026-08/EnjinCryptoItems_exp.sol;src/test/2026-08/TermFinance_exp.sol,False

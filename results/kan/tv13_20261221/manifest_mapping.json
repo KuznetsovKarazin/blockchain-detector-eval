@@ -1,0 +1,32 @@
+{
+  "script": "tv13_round4.py",
+  "created_utc": "2026-12-21T10:15:35Z",
+  "git_commit": "de7e879d11caf726b44685a3988d2d90d5f3f9b3",
+  "git_dirty": true,
+  "dirty_files": [
+    "scripts/tv2_rolling_elliptic.py",
+    "scripts/tv13_round4.py"
+  ],
+  "diff_sha256": "76ed0e996a338a30fe75c1b6855f58996d28ad5a17f5f2623010e1f0b484ba4d",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.14.1",
+    "lightgbm": "4.7.0",
+    "xgboost": null,
+    "pyarrow": "26.0.0",
+    "optuna": "5.0.0",
+    "slither-analyzer": "0.11.6"
+  },
+  "config": {
+    "cmd": "mapping",
+    "run": "results/kan/tv13_20261221"
+  },
+  "data": {},
+  "data_sets": {}
+}

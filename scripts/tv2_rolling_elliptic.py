@@ -45,7 +45,7 @@ from sklearn.metrics import average_precision_score
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from bal.data.elliptic import load_elliptic                       # noqa: E402
+from bal.data.elliptic import N_LOCAL, load_elliptic                       # noqa: E402
 from bal.eval.labelshift import em_prior, fit_platt               # noqa: E402
 from bal.models.gnn import neighbour_features                     # noqa: E402
 from bal.models.tabular import MODELS                             # noqa: E402
@@ -56,6 +56,7 @@ T4 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(T4)
 
 CUTOFFS = (20, 25, 30, 35, 40)
+N_TX = 20   # time step + 20 = the 21 transaction-scoped local features of Safar et al. (2026)
 BUDGETS = (0.01, 0.05)
 WINDOWS = {"all": None, "last10": 10}
 
@@ -89,17 +90,29 @@ def main():
     ap.add_argument("--cutoffs", default=",".join(map(str, CUTOFFS)))
     ap.add_argument("--out", default="results/transactions")
     ap.add_argument("--run", help="existing run folder (adds rows; finished parts are skipped)")
+    ap.add_argument("--windows", default="all,last10", help="training windows to run (all: all past steps)")
+    ap.add_argument("--features", choices=["af_nb", "local", "tx"], default="af_nb",
+                    help="af_nb: 165 Elliptic features + computed neighbour aggregates (X2); "
+                         "local: the 93 local features only; tx: the first 20 local features, which "
+                         "describe the transaction itself (Safar et al. 2026; round 4, X9e)")
     a = ap.parse_args()
     run = Path(a.run) if a.run else Path(a.out) / time.strftime("tv2_%Y%m%d_%H%M%S")
     (run / "parts").mkdir(parents=True, exist_ok=True)
     d = load_elliptic(a.data)
-    X = np.hstack([d.X, neighbour_features(d.X, d.edges)]).astype(np.float32)
+    if a.features in ("local", "tx"):
+        Xm = d.X[:, :N_LOCAL] if a.features == "local" else d.X[:, :N_TX]   # monitors use the model's columns
+        X = Xm.astype(np.float32)
+    else:
+        Xm = d.X
+        X = np.hstack([d.X, neighbour_features(d.X, d.edges)]).astype(np.float32)
     y, step = d.y, d.step
     lab = y >= 0
     cuts = [int(c) for c in a.cutoffs.split(",")]
     for c in cuts:
         tr_steps, va_steps, te_steps = periods(c)
         for wname, w in WINDOWS.items():
+            if wname not in a.windows.split(","):
+                continue
             trs = tr_steps if w is None else range(max(1, c - w + 1), c + 1)
             tr = np.isin(step, list(trs)) & lab
             va = np.isin(step, list(va_steps)) & lab
@@ -148,9 +161,9 @@ def main():
                             rows.append({"cutoff": c, "window": wname, "model": mname, "seed": seed, "step": t,
                                          "kind": "monitor", "em_prior": em_prior(p[ms], pi_s),
                                          "mean_score": float(s[mall].mean()),
-                                         "psi_median": float(np.median([T4.psi(d.X[trall, j], d.X[mall, j])
-                                                                        for j in range(d.X.shape[1])])),
-                                         "domain_auc": T4.domain_auc(d.X[trall], d.X[mall], seed=0),
+                                         "psi_median": float(np.median([T4.psi(Xm[trall, j], Xm[mall, j])
+                                                                        for j in range(Xm.shape[1])])),
+                                         "domain_auc": T4.domain_auc(Xm[trall], Xm[mall], seed=0),
                                          "true_prior": float(y[ms].mean())})
                     atomic_to_csv(pd.DataFrame(rows), run / "parts" / f"{tag}.csv", index=False)
                     print(tag, "period AP", round(rows[len(te_steps)]["ap"], 4),

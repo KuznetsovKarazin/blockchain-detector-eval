@@ -302,6 +302,54 @@ seed 0, totals over 98 days:
 - No known incident on these days: workload only, not recall or false-positive rate. Seed 0, one
   calendar grid; descriptive.
 
+## Round 4 (fixed 2026-12-21; run `results/kan/tv13_20261221`, Elliptic runs `results/transactions/tv2_20261221_{local,tx}`)
+
+Protocol: `docs/PROTOCOLS_TV.md`, round 4, committed before its runs (de7e879; X9e change f96370e
+before the `tx` run). Frozen seed-0 K4 models; nothing of rounds 1-3 is changed.
+
+**X9a, matched-load curves** (`curves_*.csv`, `matched_load_pairs.csv`, `fig_matched_load.pdf`).
+Reproduces the round-3 counts exactly at b = 1, 10 (all 1,176 X8b rows and all X8a detections).
+Loads matched on the 98 X8b days (no attack used): in 30 pairs (3 models x 10 fixed budgets) the
+sequential rule detects more of the 13 attacks in 18, as many in 10, fewer in 2 (logreg b1, RF
+b50); summed: 32 sequential-only vs 5 fixed-only detections. At the same nominal b = 10: same
+attacks for LightGBM (6) and logreg (5) with other alarms over the 13 days 278 -> 142 and
+324 -> 189; RF 6 -> 8 attacks, other alarms 48 -> 160.
+
+**X9b, resampling the two-stratum sample on the 14 X7 days** (`resample_*.csv`; 1,000 draws per
+day; the 13 lost X7 day caches were re-extracted and reproduce the X7 n_tx and exact counts).
+Mean of the 14-day total within 4 % of the exact count in all 12 cells; skewed: at b10
+fixed_incident the total is below the exact count in 49 / 66 / 57 % of draws (LightGBM / RF /
+logreg), 5-95 % range 0.3-0.6 to 1.8-2.1 x exact, mean probability of a wrong pass on an
+over-budget day 0.28 / 0.15 / 0.30. The original sample's 36-48 % shortfall is a typical
+outcome, not a systematic bias; 2025-04-20 logreg: sample 331 vs exact 190.
+
+**X9c, ledger** (`ledger.csv`, 165 days). AWS block ranges contiguous; consecutive processed days
+continuous (139 pairs); no scored transaction outside the day's blocks; 3.6 blocks per day
+without a scored transaction, all with zero transactions except one block with one transaction
+(2025-01-24).
+
+**X9d, broader incident list** (`broad_*.csv`). 360 dated mainnet PoCs (304 dates) vs the
+reference list of 146 entries (mainnet + flash loan + linked tx; 127 dates). Windows kept: 6 of
+14; on them b10 MAE fixed -> seq: LightGBM 18.95 -> 4.38, RF 12.76 -> 6.38, logreg 31.24 -> 6.36.
+13 of the 14 X7 test quiet days also pass the broad list.
+
+**X9e, Elliptic feature control** (LightGBM 5 seeds, logreg, all-past window; some early parts of
+the `local` run were fitted with 4 threads, the rest with 1). Period AP LightGBM, cut-offs 20-40:
+AF+NB 0.788 / 0.980 / 0.960 / 0.819 / 0.192; local (93) 0.783 / 0.975 / 0.947 / 0.795 / 0.115;
+transaction-scoped (20) 0.659 / 0.452 / 0.852 / 0.226 / 0.083. Step 43-45 collapse with every
+set; PSI vs step AP rho (AF+NB / local / tx) 0.17 / -0.06 / 0.21; EM (labelled) 0.73 / 0.78 / 0.25.
+
+**X9f, audits.** (i) `incident_mapping.csv`: 40 entries, 42 linked, 40 found from 38 entries
+(UwULend second and HANAToken none, vETH three); test 2025-26 13:13. (ii)
+`results/transactions/tv13_wallet_audit`: 347,569 of 1,268,260 wallet rows repeat an
+(address, step) pair (labelled: 76,053); X1 audit "153" = rows, 108 unique addresses; P3: 4,872
+of 4,889 positive addresses already have a labelled illicit tx at the scored step; P1 test has
+4,149 repeated rows.
+
+**Post hoc** (chosen after results): queue (capacity 10/day, reset per window) max end-of-week
+backlog fixed -> seq 556 -> 64, 157 -> 54, 578 -> 79; weeks with backlog 8 -> 12, 5 -> 13,
+13 -> 14. Without the two LightGBM burst weeks (w20260202, w20260817): b10 MAE 7.12 -> 4.61.
+
 ## Limits
 
 * K4 has 40 attacks and 5–13 per test split; all K4 numbers are descriptive.

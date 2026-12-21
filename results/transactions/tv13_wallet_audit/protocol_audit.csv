@@ -1,0 +1,6 @@
+protocol,test_rows,test_addresses,repeated_address_step_rows,rows_per_address,positive_rows,positive_addresses,positive_addresses_with_illicit_tx_at_first_test_row
+P1_random_rows,55050,49008,4149,1.1232859941234083,4345,3620,3587
+P1b_random_entity,39665,39665,0,1.0,2076,2076,2056
+P2_temporal_rows,121805,94950,24049,1.2828330700368615,8676,4938,4918
+P3_temporal_entity,92451,92451,0,1.0,4889,4889,4872
+P5_temporal_rows_new_addresses,114345,92451,20146,1.2368173410779764,8519,4889,4872

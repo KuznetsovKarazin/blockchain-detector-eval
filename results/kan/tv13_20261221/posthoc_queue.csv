@@ -1,0 +1,7 @@
+model,policy,windows_with_backlog,median,max,total
+lgbm,fixed_quiet_full,8,8.0,556,1188
+lgbm,sequential_24h,12,6.5,64,162
+logreg,fixed_quiet_full,13,55.0,578,1658
+logreg,sequential_24h,14,18.5,79,409
+rf,fixed_quiet_full,5,0.0,157,277
+rf,sequential_24h,13,19.5,54,273
