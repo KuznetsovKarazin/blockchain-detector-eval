@@ -1,5 +1,14 @@
 # Runs
 
+## Temporal validity release v0.9.1
+
+The [release guide](../docs/TV_RELEASE_0.9.1.md) covers the original
+`kan/tv18_20261222` run and the offline checks in `tv19_20261222`. The latter
+contains the [workload tables](tv19_20261222/workload/README.md),
+[monitor tables](../docs/TV19_MONITORS.md), independent X11 replay, cache
+inventory and content manifest. All TV18 and TV19 analyses are post hoc.
+Run `python scripts/verify_tv_release.py` to validate both releases together.
+
 ## Temporal validity release v0.9.0
 
 See the [replay guide](../docs/TV_RELEASE_0.9.0.md). Use the audited folders

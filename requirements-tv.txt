@@ -1,4 +1,4 @@
-# Linux x86-64, CPython 3.12.16. Offline TV15/16/17 replay and TV17 refit.
+# Linux x86-64, CPython 3.12.16. Offline TV15–TV19 release checks, including the TV17 refit.
 numpy==2.5.4
 pandas==3.0.6
 scikit-learn==1.9.1

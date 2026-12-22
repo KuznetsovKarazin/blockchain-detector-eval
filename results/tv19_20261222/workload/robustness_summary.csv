@@ -1,0 +1,7 @@
+calendar,model,weeks,weeks_all_27_lower,min_gap,weeks_primary_lower
+X11,lgbm,6,6,13.571428571,6
+X11,logreg,6,6,6.000000000,6
+X11,rf,6,6,1.142857143,6
+X8b,lgbm,14,6,-2.142857143,13
+X8b,logreg,14,12,-2.285714286,14
+X8b,rf,14,8,-2.142857143,12
