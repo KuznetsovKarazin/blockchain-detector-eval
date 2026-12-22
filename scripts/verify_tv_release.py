@@ -1,4 +1,4 @@
-"""Reproduce the v0.9.0 reference tables without AWS or a Git checkout.
+"""Reproduce the v0.9.1 reference tables without AWS or a Git checkout.
 
 Run from the repository root with requirements-tv.txt. A nonzero exit means
 that a required input, archived result, or rerun failed validation.
@@ -42,8 +42,43 @@ def compare(a, b):
                       f"{a} row {i}: {p} vs {q}")
 
 
+def verify_sensitivity():
+    """Run TV19 from scratch, comparing every row and the provenance of the inputs."""
+    stored = ROOT / "results/tv19_20261222"
+    ref = json.loads((stored / "manifest.json").read_text())
+    for section in ("code_sha256", "data"):
+        for name, digest in ref[section].items():
+            check(sha(ROOT / name) == digest, f"TV19 {section}: {name}")
+    expected = ref["output_sha256"]
+    check(len(expected) == 15 and set(expected) == {
+        p.relative_to(stored).as_posix() for p in stored.rglob("*.csv")
+    }, "TV19 table inventory")
+    for name, digest in expected.items():
+        check(sha(stored / name) == digest, f"TV19 archived table: {name}")
+    with tempfile.TemporaryDirectory() as temp:
+        dest = Path(temp)
+        subprocess.run([sys.executable, "-B", "scripts/tv19_reproduce.py", "--output", temp],
+                       check=True, cwd=ROOT)
+        new = json.loads((dest / "manifest.json").read_text())
+        actual = new.pop("output_sha256")
+        ref.pop("output_sha256")
+        check(ref == new and set(expected) == set(actual), "TV19 input or run metadata")
+        for name in sorted(expected):
+            if actual[name] != expected[name]:
+                check(name.startswith("monitors/"), f"TV19 byte mismatch: {name}")
+                compare(dest / name, stored / name)
+                print(f"Numeric comparison within tolerance (different bytes): {name}")
+        identical = sum(actual[n] == expected[n] for n in expected)
+    print(f"Passed TV19: {identical}/15 byte-identical CSVs, all values checked. "
+          "27 cutoffs, 1,512 TV18 X11 counts, 60 model-weeks, 78 priority rows, PSI and EM.")
+
+
 def run():
+    check(__debug__, "Run without -O so that all validation checks are active")
     os.chdir(ROOT)
+    for line in (ROOT / "results/TV_0.9.1_SHA256SUMS.txt").read_text().splitlines():
+        digest, name = line.split("  ", 1)
+        check(sha(ROOT / name) == digest, f"v0.9.1 checksum: {name}")
     for line in (KAN / "TV_0.9.0_SHA256SUMS.txt").read_text().splitlines():
         digest, name = line.split("  ", 1)
         check(sha(ROOT / name) == digest, f"release checksum: {name}")
@@ -78,7 +113,8 @@ def run():
             compare(dest / p.name, p)
         check(json.loads((dest / "thresholds.json").read_text()) ==
               json.loads((TV15 / "thresholds.json").read_text()), "30 calibration cutoffs")
-    print("Passed: 2,520 X11 counts, 30 cutoffs, 15 TV16/17 CSVs, 13 K4 targets and 25 Elliptic steps.")
+    print("Passed: 2,520 X11 counts, 30 cutoffs, 15 TV16/17 CSVs, 13 K4 targets and 25 Elliptic steps.", flush=True)
+    verify_sensitivity()
 
 
 if __name__ == "__main__":

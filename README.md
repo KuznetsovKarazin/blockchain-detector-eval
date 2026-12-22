@@ -240,12 +240,18 @@ results [docs/FINDINGS_TEMPORAL_VALIDITY.md](docs/FINDINGS_TEMPORAL_VALIDITY.md)
 * Elliptic labels are not redistributed; Ethereum days are rebuilt from the
   AWS public blockchain data.
 
-### Reproduce the full-day audit (v0.9.0)
+### Reproduce the full-day audit (v0.9.1)
 
-The [release guide](docs/TV_RELEASE_0.9.0.md) covers TV12–TV17 and separates the
+The [release guide](docs/TV_RELEASE_0.9.1.md) covers TV12–TV19 and separates the
 six later workload weeks from the 13 labelled attack days. The calendar preceded a
 one-day pilot. The X11 analysis plan was recorded after the pilot and before
-processing the remaining dates. TV16 and TV17 report post hoc checks.
+processing the remaining dates. TV18 and TV19 add post hoc checks.
+Across the six later weeks, each of three sequential histories had a smaller
+weekly mean absolute error than all nine fixed calibrations for each model.
+This held in 26 of 42 model–week comparisons on the earlier screened calendar.
+Overload frequency and review capacity need separate checks. See the
+[weekly results](results/tv19_20261222/workload/robustness_summary.csv) and
+[monitor checks](docs/TV19_MONITORS.md).
 
 From the repository root, using Python 3.12 in a separate environment:
 
@@ -254,10 +260,11 @@ python -m pip install -r requirements-tv.txt
 python scripts/verify_tv_release.py
 ```
 
-With only the Python standard library, run the 2,520-count check directly:
+With the standard library alone you can replay 2,520 original and 1,512 sensitivity counts on the six later weeks.
 
 ```sh
 python scripts/tv15_compact_replay.py --run /tmp/tv15-check
+python scripts/tv19_compact_replay.py --output /tmp/tv19-check
 ```
 
 The compact data retain enough of the upper score distribution for exact replay
@@ -356,8 +363,8 @@ Earlier review notes are kept in
             Anomaly Detector, and What Does It Cost to Run?},
   author  = {Kuznetsov, Oleksandr},
   year    = {2026},
-  version = {0.9.0},
-  url     = {https://github.com/KuznetsovKarazin/blockchain-detector-eval/releases/tag/v0.9.0}
+  version = {0.9.1},
+  url     = {https://github.com/KuznetsovKarazin/blockchain-detector-eval/releases/tag/v0.9.1}
 }
 ```
 

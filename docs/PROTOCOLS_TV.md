@@ -427,3 +427,20 @@ Added after all results were known, descriptive, no decision rule: F recalibrate
 eight 2024 reference days; S with 3,600 and 10,800 history blocks (budget 5 and 15); peak and final
 weekly backlog at c = 10; priority review of at most ten alerts per day on the 13 attack days.
 `scripts/tv18_review_sensitivity.py`, run `results/kan/tv18_20261222`.
+
+### TV19 (2026-12-22, post hoc)
+
+The original daily counts and the TV18 variants were visible when these
+comparisons were chosen. No protocol decision, model or alert threshold
+was changed. For each calendar, week and model, compute the mean absolute
+distance from ten alerts over seven days. The joint sensitivity statistic
+is the minimum MAE across nine F fits minus the maximum MAE across three
+S histories. Compute the sign from integer seven-day error sums. Strict
+positivity requires all 27 comparisons to favour S. The comparisons are
+dependent. Counts and gaps are descriptive.
+
+Additional checks cover daily overload and service capacity, individual
+attack exclusions, priority-queue balances, X9b vs X10d, K4 sample composition
+and background-only PSI, and the TV8 EM control by step and share. An
+independent implementation replays the X11 portion of TV18 from score tails.
+See [reproduction instructions](TV_RELEASE_0.9.1.md).

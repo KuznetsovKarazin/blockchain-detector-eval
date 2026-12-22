@@ -539,3 +539,30 @@ Seed 0, b = 10. The replay first reproduces the published daily counts of F and 
 * **Priority review on attack days** (at most ten reviews per day, highest score first, backlog from the
   previous day): attacks reviewed on their own day LightGBM 5/6 under both rules, LR 3/5 under both,
   RF 5/6 (F) and 7/8 (S); alerts deferred at the end of the attack days 332 → 58, 421 → 164, 13 → 109.
+
+## TV19. Joint sensitivity and monitor checks (2026-12-22, post hoc)
+
+At ten alerts per day all three S histories beat all nine F calibrations
+in weekly MAE for all three models on each of six later weeks. The closest
+case was RF in the week of 12 October 2026, 39/7 for the best F vs 31/7
+for the worst S. On the screened weeks the criterion held in 6/14 weeks
+for LightGBM, 8/14 for RF and 12/14 for LR. Shared observations and repeated
+thresholds make these comparisons dependent.
+
+The direction for overload frequency can change. On the 98 screened days
+LR exceeds ten alerts on 66 days with F and on 73, 59 and 60 days with S
+at 3,600, 7,200 and 10,800 blocks. To clear at least 13 of 14 weeks, the
+minimum daily capacities for F → S (7,200) are 90 → 25 for LightGBM,
+25 → 26 for RF and 79 → 46 for LR. Capacity counts tasks, not analyst hours.
+
+Omitting EmptySetReserve (24 July 2025) leaves both rules with the same six
+flagged targets for LightGBM and five for LR. Other alerts change by −51.5%
+and −41.5%. RF flags seven instead of five, with 99 extra other alerts.
+These results describe a selected cohort of 12 attacks.
+
+On 20 distinct K4 dates with 22 targets, restricting the evaluation sample
+to background shifts the mean daily median PSI from 0.361678 to 0.037902.
+The rank correlations are −0.2105 and +0.0323. The EM positive control
+meets the error criterion at all five pooled shares. It exceeds the limit
+in 15 of 50 step-by-share cells. This does not isolate a cause of EM error.
+See [monitor definitions](TV19_MONITORS.md) and [release guide](TV_RELEASE_0.9.1.md).

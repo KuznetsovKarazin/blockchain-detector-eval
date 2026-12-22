@@ -1,0 +1,7 @@
+model,policy,days,new_alerts,carry_in,reviewed,deferred_end,attacks_flagged,reviewed_same_day,flagged_unreviewed_dates
+lgbm,F,13,284,133,85,332,6,5,2025-06-26
+lgbm,S_7200,13,148,26,116,58,6,5,2025-06-26
+rf,F,13,54,0,41,13,6,5,2025-06-26
+rf,S_7200,13,168,67,126,109,8,7,2025-06-26
+logreg,F,13,329,200,108,421,5,3,2026-03-02|2026-03-15
+logreg,S_7200,13,194,91,121,164,5,3,2026-03-02|2026-03-15

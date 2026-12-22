@@ -4,10 +4,18 @@ Each release is tagged on GitHub. Superseded runs are listed in
 `results/README.md`; the large superseded K4 runs are removed from the working
 tree and remain in the release that produced them (0.5.0, 0.5.1).
 
-## Unreleased
+## 0.9.1 — 2026-12-22
 
 * TV18 post hoc sensitivity checks (`scripts/tv18_review_sensitivity.py`, `results/kan/tv18_20261222`):
   F without one reference day, history length of S, peak vs final backlog, priority review on attack days.
+* TV19 compares nine F calibrations with three S histories on 60 model–week
+  combinations. It checks attack exclusions, priority balances, overload risk,
+  service capacity, K4 PSI and step-level EM errors.
+* An independent compact replay recovers 27 F thresholds and 1,512 later
+  TV18 counts. The verifier regenerates 15 TV19 CSVs and validates the TV18
+  source against the original manifest. All original results are retained.
+* [Reproduction guide](docs/TV_RELEASE_0.9.1.md), inventory of required
+  full-cache dates and regression tests.
 
 ## 0.9.0 — 2026-12-22
 
