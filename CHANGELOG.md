@@ -4,6 +4,11 @@ Each release is tagged on GitHub. Superseded runs are listed in
 `results/README.md`; the large superseded K4 runs are removed from the working
 tree and remain in the release that produced them (0.5.0, 0.5.1).
 
+## Unreleased
+
+* TV18 post hoc sensitivity checks (`scripts/tv18_review_sensitivity.py`, `results/kan/tv18_20261222`):
+  F without one reference day, history length of S, peak vs final backlog, priority review on attack days.
+
 ## 0.9.0 — 2026-12-22
 
 ### Reproducibility and sensitivity checks

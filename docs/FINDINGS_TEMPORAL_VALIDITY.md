@@ -523,3 +523,19 @@ is a separate diagnostic. Under P3 on Elliptic++, the full-history variant
 keeps the send/receive counts at the current step. The small gap 0.555 vs
 0.548 describes this change of cumulative features. The effect of restricting
 the original 55 features to their observed prefix remains unknown.
+
+## TV18. Review sensitivity checks (2026-12-22, post hoc; run `results/kan/tv18_20261222`)
+
+Seed 0, b = 10. The replay first reproduces the published daily counts of F and S on all 140 days.
+
+* **Calibration days of F.** Leaving out one of the eight 2024 reference days: later-week mean load
+  LightGBM 34.6–39.8 (all days 40.9), RF 34.4–35.1 (36.8), LR 64.7–67.7 (66.6) for seven days;
+  without 2024-10-19 it is 73.4, 174.6 and 71.9. Screened days: LightGBM 17.3–18.9 (19.4), RF 6.8–6.9
+  (7.3), without 2024-10-19 41.0 and 45.0. The tail of F rests on one reference day for the trees.
+* **History of S.** 3,600 / 10,800 blocks with the per-history budget scaled to 5 / 15. Later-week MAE
+  LightGBM 4.7 / 6.5 (7,200: 6.1), RF 8.8 / 11.1 (10.5), LR 9.8 / 10.1 (9.9); F 31.2, 29.1, 56.7.
+* **Peak vs final backlog** at c = 10 differ only for RF with F (352 vs 347 later, 178 vs 157 screened)
+  and S LightGBM later (44 vs 38).
+* **Priority review on attack days** (at most ten reviews per day, highest score first, backlog from the
+  previous day): attacks reviewed on their own day LightGBM 5/6 under both rules, LR 3/5 under both,
+  RF 5/6 (F) and 7/8 (S); alerts deferred at the end of the attack days 332 → 58, 421 → 164, 13 → 109.
