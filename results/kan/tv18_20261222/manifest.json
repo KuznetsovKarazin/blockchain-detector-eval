@@ -1,0 +1,45 @@
+{
+  "script": "tv18_review_sensitivity.py",
+  "created_utc": "2026-12-22T00:11:44Z",
+  "git_commit": "57e76ed92b263f197c3ef00d2c4f6dc66c33624d",
+  "git_dirty": true,
+  "dirty_files": [
+    "scripts/tv18_review_sensitivity.py"
+  ],
+  "diff_sha256": "caf0cee65e1e10afc8173c5cf6220095d8254061953f696d72d32d2f358a6c16",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.14.1",
+    "lightgbm": "4.7.0",
+    "xgboost": null,
+    "pyarrow": "26.0.0",
+    "optuna": "5.0.0",
+    "slither-analyzer": "0.11.6"
+  },
+  "config": {
+    "scores": "data/derived/k4_full/scores",
+    "run": "results/kan/tv18_20261222"
+  },
+  "data": {
+    "results/kan/tv12_20261220/thresholds.json": "15510b86ecd21de706d87258406314153f79dadefacdcff69861f9cc2178f5dc",
+    "results/kan/tv12_20261220/day_counts.csv": "161a9553b54bd2ea9d49633819d43e2fe084a09f0552a103892db0188ea6f066",
+    "results/kan/tv12_20261220/attack_detection.csv": "5f456fd51aa16022d37e6bd6bd7341ebc9547f510aa9467b095b5c6ddb7b05dc",
+    "results/kan/tv15_20261222/curves_windows.csv": "c9f4521e52f19fae87d84f1c25a0f581b9edf3e58479155cf86a546493e97320",
+    "results/kan/tv15_20261222/calendar.csv": "2ec00f1ee9e6b7bc0ac2670dd7b89cd85ca69068c75a694ec34f084e8b75d3aa"
+  },
+  "data_sets": {},
+  "checked_against_published_rows": 840,
+  "score_dates": 148,
+  "output_sha256": {
+    "f_thresholds.csv": "fca432699a246b9987843afdd465fb02e78b2b22e0ca0c411980b24d0fb892fe",
+    "daily.csv": "b89c9357ca2a985db831bf9ae7ecbffe64a0996f5c0c5b976c7acf9a3f774670",
+    "summary.csv": "b6df2d7390f4f13cd8014115cebdced6d5c68227c9a6e555269d77aa2128f91e",
+    "priority_attack_days.csv": "70fbc79acee4cb271c6200302cfba69e6a905cb0c9d1db4b5c8cd32244017142"
+  }
+}

@@ -420,3 +420,10 @@ The following analyses were added after seeing results and are descriptive:
   ratio of pooled detections on Elliptic. The original HV3(b) rule did not
   specify a unique aggregation across steps. This check introduces no new
   decision rule.
+
+### TV18 (2026-12-22, post hoc)
+
+Added after all results were known, descriptive, no decision rule: F recalibrated on seven of the
+eight 2024 reference days; S with 3,600 and 10,800 history blocks (budget 5 and 15); peak and final
+weekly backlog at c = 10; priority review of at most ten alerts per day on the 13 attack days.
+`scripts/tv18_review_sensitivity.py`, run `results/kan/tv18_20261222`.
